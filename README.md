@@ -1,6 +1,11 @@
 # StreamScope — Real-Time Video Analytics
 
-**Live demo:** https://streamscope-224716698579.us-central1.run.app/ (Google Cloud Run). Click **Inject CDN incident** and watch the `cdn-b / us-east` alert fire, then recover. The hosted demo runs the built-in Python engine; the Kafka / Spark / Delta path is shown under [Verified distributed run](#verified-distributed-run). The first visit after an idle period takes a few seconds to start.
+[![Validate platform](https://github.com/wasimakrammind/project-real-time_streaming-video-analytics/actions/workflows/ci.yml/badge.svg)](https://github.com/wasimakrammind/project-real-time_streaming-video-analytics/actions/workflows/ci.yml)
+[![Deploy to Cloud Run](https://github.com/wasimakrammind/project-real-time_streaming-video-analytics/actions/workflows/deploy.yml/badge.svg)](https://github.com/wasimakrammind/project-real-time_streaming-video-analytics/actions/workflows/deploy.yml)
+
+### ▶ Live demo: [streamscope-224716698579.us-central1.run.app](https://streamscope-224716698579.us-central1.run.app/)
+
+Open the link, click **Inject CDN incident** and watch the `cdn-b / us-east` rebuffer alert fire. Then click **Restore delivery** and watch it resolve. The site runs on Google Cloud Run and redeploys automatically from `main`. The first visit after an idle period takes a few seconds to start.
 
 Turn synthetic playback telemetry into live quality-of-experience metrics, CDN incident alerts, and historical reports. Built as a streaming-video engineering portfolio project, inspired by large streaming services; it does **not** reproduce NBCUniversal's internal systems or use their data.
 
@@ -66,38 +71,22 @@ flow are in [docs/DATA_AND_CONTROLS.md](docs/DATA_AND_CONTROLS.md).
 
 The EWMA model detects deviations; it is **not a validated predictor of future user impact**. Synthetic tests do not establish production precision, recall, or detection lead time.
 
-## Share it publicly
+## Live deployment
 
-**Permanent free link (Render).** `render.yaml` deploys the self-contained Python engine as a free web service: live synthetic telemetry, the **Inject CDN incident** button, alerts and anomaly signals. Fork or push this repo to GitHub, then in Render choose **New → Blueprint**, select the repository and click **Apply**. Render builds the `Dockerfile`, sets `PORT`, and serves the dashboard at `https://<service-name>.onrender.com`. Free instances sleep after about 15 minutes without visitors; the first request after that takes about a minute to wake the service and starts from fresh data. `RETENTION_MINUTES=30` keeps the SQLite file bounded by deleting raw and clean events older than 30 minutes. Kafka, Spark and Delta need more memory than a free instance offers, so the hosted link shows the local engine; the dashboard labels its mode.
+| | |
+|---|---|
+| **URL** | https://streamscope-224716698579.us-central1.run.app/ |
+| **Hosting** | Google Cloud Run (`us-central1`), one instance, scales to zero when idle |
+| **Engine** | The built-in Python engine with live synthetic telemetry, incident controls, alerts and anomaly signals. Kafka, Spark and Delta need more memory than a small demo instance, so they run with Docker (see below); the dashboard labels its mode. |
+| **Delivery** | Every push to `main` runs **Validate platform**. When it passes, **Deploy to Cloud Run** builds the `Dockerfile`, rolls out the new revision and smoke-tests `/health`. It authenticates through Workload Identity Federation, so no Google key is stored in GitHub. |
 
-**Google Cloud Run.** In [Cloud Shell](https://shell.cloud.google.com) (nothing to install), with a project that has billing enabled:
-
-```sh
-git clone https://github.com/wasimakrammind/project-real-time_streaming-video-analytics
-cd project-real-time_streaming-video-analytics
-gcloud run deploy streamscope --source . --region us-central1 --allow-unauthenticated \
-  --no-cpu-throttling --min-instances 0 --max-instances 1 --cpu 1 --memory 512Mi \
-  --set-env-vars RETENTION_MINUTES=10,SERVING_DB=/tmp/streamscope/serving.db
-```
-
-The command prints a `https://streamscope-….run.app` URL. Cloud Build builds the `Dockerfile`; accept the prompts to enable the APIs and create the Artifact Registry repository. `--no-cpu-throttling` keeps the background generator running between page polls. `--max-instances 1` makes every visitor see the same SQLite state. Cloud Run's `/tmp` lives in memory, so retention is 10 minutes. The instance scales to zero after it has been idle for a while, and the next visitor starts it again from fresh data. Light demo traffic normally fits in Cloud Run's free monthly allowance, but CPU stays billed while an instance is up. Set a budget alert, and delete the service with `gcloud run services delete streamscope --region us-central1` when you no longer need it.
-
-**Continuous deployment from GitHub.** `.github/workflows/deploy.yml` redeploys the Cloud Run service whenever **Validate platform** passes on `main`, then smoke-tests `/health`. It authenticates with Workload Identity Federation, so no Google key is stored in GitHub. One-time setup, in Cloud Shell from the repo root: `bash scripts/setup-github-deploy.sh`. That creates a deploy-only service account and lets only this repository's `main` branch impersonate it. Manual runs: **Actions → Deploy to Cloud Run → Run workflow**.
-
-**Temporary link to the full Kafka/Spark stack (Cloudflare quick tunnel).** For a live interview, run the Docker stack on your machine and expose it without an account:
-
-```sh
-winget install --id Cloudflare.cloudflared   # Windows; macOS: brew install cloudflared
-cloudflared tunnel --url http://localhost:8501
-```
-
-It prints a random `https://….trycloudflare.com` URL that works while the command runs. Anyone with the link can view the dashboard, so close the tunnel (Ctrl+C) when you are done.
+Data is kept in memory for 10 minutes (`RETENTION_MINUTES=10`) and starts fresh after the service scales to zero. Setup and alternatives are in [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md): the one-time keyless CD setup, a manual Cloud Run deploy, a free Render Blueprint, and a Cloudflare tunnel for showing the full Kafka/Spark stack live.
 
 ## Docker: Kafka + Spark + Delta
 
 Start Docker Desktop with Linux containers. Allow approximately 6 GB of available RAM and several GB of disk. The first build needs network access to pull the images and resolve the Spark Kafka/Delta jars from Maven. The jars are baked into the Spark image at build time, so container start-up and restarts need no Maven access.
 
-On Windows, `./start-distributed.ps1` builds, starts, verifies and captures logs in one command. Run it from normal PowerShell if your agent sandbox cannot access Docker's named pipe.
+On Windows, `./start-distributed.ps1` builds, starts, verifies and captures logs in one command.
 
 ```sh
 docker compose up --build -d
@@ -217,7 +206,7 @@ dbt/                     historical models and data tests
 observability/           Prometheus scrape configuration and alert rules
 infra/                   Terraform local Docker deployment
 tests/                   behavioral pipeline tests
-docs/                    architecture (static + animated), data and controls, runbook, demo, validation evidence
+docs/                    architecture (static + animated), data and controls, deployment, runbook, validation
 .github/workflows/       CI validation and image build
 ```
 
