@@ -1,5 +1,7 @@
 # StreamScope — Real-Time Video Analytics
 
+**Live demo:** https://streamscope-224716698579.us-central1.run.app/ (Google Cloud Run). Click **Inject CDN incident** and watch the `cdn-b / us-east` alert fire, then recover. The hosted demo runs the built-in Python engine; the Kafka / Spark / Delta path is shown under [Verified distributed run](#verified-distributed-run). The first visit after an idle period takes a few seconds to start.
+
 Turn synthetic playback telemetry into live quality-of-experience metrics, CDN incident alerts, and historical reports. Built as a streaming-video engineering portfolio project, inspired by large streaming services; it does **not** reproduce NBCUniversal's internal systems or use their data.
 
 ![Animated StreamScope architecture: playback events flow through Kafka, Spark and Delta Lake to serving, alerts and the dashboard, with a daily batch to dbt and Snowflake](docs/architecture-animated.svg)
