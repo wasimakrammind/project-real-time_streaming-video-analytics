@@ -40,6 +40,15 @@ flowchart LR
   CSV --> SN[Optional Snowflake MERGE]
 ```
 
+## Where the data comes from
+
+All telemetry is **synthetic**: no real viewer, CDN or company data is used. A generator
+(`streamscope/telemetry.py`) emits 60 playback events per second across 3 regions, 2 CDNs and 3 streams.
+**Inject CDN incident** degrades only `us-east / cdn-b` for 90 seconds (higher startup time and
+rebuffering, lower bitrate). An alert fires above 3 % rebuffering. **Restore delivery** ends the incident,
+and the alert resolves once the rolling ratio drops below 1.5 %. Value ranges and the step-by-step button
+flow are in [docs/DATA_AND_CONTROLS.md](docs/DATA_AND_CONTROLS.md).
+
 ## What is implemented
 
 | Component | Implementation |
@@ -206,7 +215,7 @@ dbt/                     historical models and data tests
 observability/           Prometheus scrape configuration and alert rules
 infra/                   Terraform local Docker deployment
 tests/                   behavioral pipeline tests
-docs/                    architecture (static + animated), runbook, demo and validation evidence
+docs/                    architecture (static + animated), data and controls, runbook, demo, validation evidence
 .github/workflows/       CI validation and image build
 ```
 
