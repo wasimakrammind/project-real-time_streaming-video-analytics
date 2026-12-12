@@ -1,6 +1,6 @@
 # Playback degradation runbook
 
-**Trigger:** rolling 60-second rebuffer ratio above 3%, at least 30 samples in a CDN/region. Local evaluation runs every second. Spark serving updates typically lag several five-second micro-batches. Prometheus adds a separate 15-second hold; it does not share the application's hysteresis state.
+**Trigger:** rolling 60-second rebuffer ratio above 3%, at least 30 samples in a CDN/region. Local evaluation runs every second. Spark serving updates lag event time by roughly 35–55 s on the demo stack, so in distributed mode the 60-second window ends at the newest processed event time, and the dashboard reports stale only after 45 s without a gold publish (15 s locally). Prometheus adds a separate 15-second hold; it does not share the application's hysteresis state.
 
 1. Check `/health`, `/metrics`, and dashboard freshness. A stale pipeline can hide an outage; no data is not evidence of healthy playback. Existing firing incidents remain open when traffic disappears.
 2. Compare the affected region/CDN against other delivery paths. Check startup time, bitrate and errors. Inspect stream-level gold and node-level silver data for scope.

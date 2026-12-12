@@ -1,9 +1,15 @@
 FROM apache/spark:3.5.6
 USER root
 WORKDIR /app
+RUN pip3 install --no-cache-dir --no-deps delta-spark==3.3.2
+# Resolve the Kafka connector and Delta jars at build time so container start-up
+# needs no Maven access and restarts are not delayed by dependency downloads.
+RUN echo 'print("dependencies resolved")' > /tmp/warm.py \
+ && /opt/spark/bin/spark-submit --master local[1] --conf spark.jars.ivy=/opt/ivy \
+    --packages io.delta:delta-spark_2.12:3.3.2,org.apache.spark:spark-sql-kafka-0-10_2.12:3.5.6 /tmp/warm.py \
+ && rm /tmp/warm.py
 COPY streamscope /app/streamscope
 COPY pipelines /app/pipelines
-RUN pip3 install --no-cache-dir --no-deps delta-spark==3.3.2
 ENV PYTHONPATH=/app
 ENV SPARK_LOCAL_IP=127.0.0.1
-CMD ["/opt/spark/bin/spark-submit","--master","local[2]","--driver-memory","1g","--conf","spark.jars.ivy=/tmp/ivy","--packages","io.delta:delta-spark_2.12:3.3.2,org.apache.spark:spark-sql-kafka-0-10_2.12:3.5.6","/app/pipelines/spark_streaming.py"]
+CMD ["sh","-c","exec /opt/spark/bin/spark-submit --master local[2] --driver-memory 1g --jars \"$(ls /opt/ivy/jars/*.jar | paste -sd, -)\" /app/pipelines/spark_streaming.py"]

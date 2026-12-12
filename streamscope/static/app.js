@@ -6,7 +6,7 @@ async function update(){
  try{
  const r=await fetch('/api/state'); if(!r.ok)throw Error('API failed'); const s=await r.json();
  $('status').textContent=s.stale?'STALE TELEMETRY':'● LIVE TELEMETRY'; $('status').style.color=s.stale?'#ffa16b':'#85efc4';
- $('mode').textContent=s.mode;const external=s.mode.startsWith('Kafka');$('incident').disabled=external;$('recover').disabled=external;
+ $('mode').textContent=s.mode;const external=s.mode.startsWith('Kafka');$('incident').disabled=external;$('recover').disabled=external;if(external)$('control-note').textContent='Kafka producer drives incidents: 60 s healthy, 90 s degraded on cdn-b / us-east, 90 s recovery.';
  const n=s.groups.reduce((a,g)=>a+g.samples,0);const weighted=k=>s.groups.reduce((a,g)=>a+g[k]*g.samples,0)/(n||1);
  $('events').textContent=n.toLocaleString();$('ratio').textContent=pct(s.groups.reduce((a,g)=>a+g.rebuffer_ms,0)/(s.groups.reduce((a,g)=>a+g.play_ms,0)||1));$('startup').textContent=(weighted('startup_ms')/1000).toFixed(2)+' s';
  const active=s.alerts.filter(a=>a.status==='firing');$('alerts').textContent=active.length;$('alerts').className=active.length?'bad':'good';

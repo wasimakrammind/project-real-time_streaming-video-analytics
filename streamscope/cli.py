@@ -9,7 +9,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import urlparse
 
-from .store import Store
+from .store import DISTRIBUTED_STALE_SECONDS, Store
 from .telemetry import Generator
 
 
@@ -24,7 +24,7 @@ def export_gold(store, output):
 
 
 def serve(args):
-    store = Store(args.db)
+    store = Store(args.db, stale_after=DISTRIBUTED_STALE_SECONDS) if args.external else Store(args.db)
     state = dict(incident_until=0,signals=[],mode='Kafka / Spark / Delta' if args.external else 'Local Python / SQLite')
     lock = threading.Lock()
     stop = threading.Event()

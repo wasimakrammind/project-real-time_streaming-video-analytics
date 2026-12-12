@@ -1,0 +1,241 @@
+{
+ "loop": 10,
+ "accent": "#4CF490",
+ "events": [
+  {
+   "id": "ph1",
+   "kind": "phase",
+   "note": "act 1",
+   "at": 0,
+   "until": 1.7,
+   "text": "1 · INGEST",
+   "x": 632,
+   "y": 96,
+   "color": "#4CF490"
+  },
+  {
+   "id": "e1",
+   "kind": "packet",
+   "note": "player emits a playback/QoE event",
+   "at": 0.3,
+   "travel": 0.4,
+   "from": [
+    128,
+    148
+   ],
+   "to": [
+    156,
+    148
+   ],
+   "glow": {
+    "x": 156,
+    "y": 120,
+    "w": 96,
+    "h": 56
+   }
+  },
+  {
+   "id": "e2",
+   "kind": "packet",
+   "note": "spark reads the kafka partition offset",
+   "after": "e1",
+   "gap": 0.4,
+   "travel": 0.4,
+   "from": [
+    252,
+    148
+   ],
+   "to": [
+    280,
+    148
+   ],
+   "glow": {
+    "x": 280,
+    "y": 120,
+    "w": 96,
+    "h": 56
+   }
+  },
+  {
+   "id": "ph2",
+   "kind": "phase",
+   "note": "act 2: validate, dedup, 10 s windows",
+   "at": 1.8,
+   "until": 3.3,
+   "text": "2 · WINDOW",
+   "x": 632,
+   "y": 96,
+   "color": "#4CF490"
+  },
+  {
+   "id": "e3",
+   "kind": "packet",
+   "note": "micro-batch commits bronze/silver/gold to delta",
+   "after": "e2",
+   "gap": 0.9,
+   "travel": 0.4,
+   "from": [
+    376,
+    148
+   ],
+   "to": [
+    404,
+    148
+   ],
+   "glow": {
+    "x": 404,
+    "y": 120,
+    "w": 96,
+    "h": 56
+   }
+  },
+  {
+   "id": "e4",
+   "kind": "packet",
+   "note": "same batch publishes the gold window to serving",
+   "with": "e3",
+   "travel": 0.6,
+   "from": [
+    328,
+    176
+   ],
+   "to": [
+    328,
+    224
+   ],
+   "glow": {
+    "x": 280,
+    "y": 224,
+    "w": 96,
+    "h": 56
+   }
+  },
+  {
+   "id": "ph3",
+   "kind": "phase",
+   "note": "act 3",
+   "at": 3.4,
+   "until": 5.0,
+   "text": "3 · ALERT",
+   "x": 632,
+   "y": 96,
+   "color": "#FF9E9E"
+  },
+  {
+   "id": "e5",
+   "kind": "packet",
+   "note": "rebuffer ratio over 3% fires the cdn-b / us-east alert",
+   "after": "e4",
+   "gap": 0.6,
+   "travel": 0.4,
+   "from": [
+    376,
+    252
+   ],
+   "to": [
+    404,
+    252
+   ],
+   "color": "#FF9E9E",
+   "label": "8.8%",
+   "label_dy": -32,
+   "glow": {
+    "x": 404,
+    "y": 224,
+    "w": 96,
+    "h": 56
+   }
+  },
+  {
+   "id": "e6",
+   "kind": "packet",
+   "note": "dashboard refreshes the live KPIs",
+   "with": "e5",
+   "travel": 0.4,
+   "from": [
+    280,
+    252
+   ],
+   "to": [
+    252,
+    252
+   ],
+   "glow": {
+    "x": 156,
+    "y": 224,
+    "w": 96,
+    "h": 56
+   }
+  },
+  {
+   "id": "ph4",
+   "kind": "phase",
+   "note": "act 4",
+   "at": 5.1,
+   "until": 8.0,
+   "text": "4 · BATCH",
+   "x": 632,
+   "y": 96,
+   "color": "#4CF490"
+  },
+  {
+   "id": "e7",
+   "kind": "packet",
+   "note": "scheduled dbt build and snowflake merge read delta gold",
+   "after": "e6",
+   "gap": 1.6,
+   "travel": 0.4,
+   "from": [
+    500,
+    148
+   ],
+   "to": [
+    528,
+    148
+   ],
+   "label": "DAILY",
+   "label_dy": -32,
+   "glow": {
+    "x": 528,
+    "y": 120,
+    "w": 96,
+    "h": 56
+   }
+  },
+  {
+   "id": "s1",
+   "kind": "stream",
+   "note": "other sessions keep reporting",
+   "from": [
+    128,
+    132
+   ],
+   "to": [
+    156,
+    132
+   ],
+   "period": 1.2,
+   "count": 2,
+   "color": "#02BEFA",
+   "r": 2.5
+  },
+  {
+   "id": "s2",
+   "kind": "stream",
+   "note": "other sessions keep reporting",
+   "from": [
+    128,
+    164
+   ],
+   "to": [
+    156,
+    164
+   ],
+   "period": 1.2,
+   "count": 2,
+   "color": "#02BEFA",
+   "r": 2.5,
+   "phase": 0.6
+  }
+ ]
+}

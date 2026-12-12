@@ -91,6 +91,31 @@ class PipelineTests(unittest.TestCase):
         self.assertFalse(self.store.snapshot(1005)['stale'])
         self.assertTrue(self.store.snapshot(1020)['stale'])
 
+    def gold_row(self, window_start, rebuffer_ms=0.0):
+        return dict(window_start=window_start,stream='live-sports',region='us-east',cdn='cdn-b',
+                    samples=40,startup_ms=40000.0,bitrate_kbps=200000.0,play_ms=400000.0,
+                    rebuffer_ms=rebuffer_ms,cdn_latency_ms=2000.0,errors=0,max_event_time=window_start+9)
+
+    def test_kpi_window_follows_event_time_under_processing_lag(self):
+        # Spark publishes windows ~90 s after the events; a wall-clock window would be empty.
+        self.store.publish_gold([self.gold_row(1000,rebuffer_ms=40000.0)])
+        snap = self.store.snapshot(1100)
+        self.assertEqual(snap['groups'][0]['samples'],40)
+        self.store.evaluate(1100)
+        self.assertEqual(self.store.snapshot(1100)['alerts'][0]['status'],'firing')
+
+    def test_kpi_window_drains_when_pipeline_stalls(self):
+        self.store.publish_gold([self.gold_row(1000)])
+        self.assertEqual(self.store.snapshot(1500)['groups'],[])
+
+    def test_distributed_stale_threshold_tolerates_slow_batches(self):
+        import time
+        store = Store(Path(self.temp.name)/'external.db',stale_after=45)
+        store.publish_gold([self.gold_row(1000)])
+        now = time.time()
+        self.assertFalse(store.snapshot(now+20)['stale'])
+        self.assertTrue(store.snapshot(now+50)['stale'])
+
 
 if __name__ == '__main__':
     unittest.main()

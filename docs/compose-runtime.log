@@ -1,0 +1,671 @@
+spark-1  | 26/12/12 20:03:34 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+spark-1  | 26/12/12 20:03:35 INFO SparkContext: Running Spark version 3.5.6
+spark-1  | 26/12/12 20:03:35 INFO SparkContext: OS info Linux, 6.18.44-fc-v1607, amd64
+spark-1  | 26/12/12 20:03:35 INFO SparkContext: Java version 11.0.27
+spark-1  | 26/12/12 20:03:35 INFO ResourceUtils: ==============================================================
+spark-1  | 26/12/12 20:03:35 INFO ResourceUtils: No custom resources configured for spark.driver.
+spark-1  | 26/12/12 20:03:35 INFO ResourceUtils: ==============================================================
+spark-1  | 26/12/12 20:03:35 INFO SparkContext: Submitted application: StreamScope
+spark-1  | 26/12/12 20:03:35 INFO ResourceProfile: Default ResourceProfile created, executor resources: Map(cores -> name: cores, amount: 1, script: , vendor: , memory -> name: memory, amount: 1024, script: , vendor: , offHeap -> name: offHeap, amount: 0, script: , vendor: ), task resources: Map(cpus -> name: cpus, amount: 1.0)
+spark-1  | 26/12/12 20:03:35 INFO ResourceProfile: Limiting resource is cpu
+dashboard-1  | StreamScope running at http://0.0.0.0:8501 (Kafka / Spark / Delta)
+init-topic-1  | Created topic playback.
+spark-1       | 26/12/12 20:03:35 INFO ResourceProfileManager: Added ResourceProfile id: 0
+spark-1       | 26/12/12 20:03:35 INFO SecurityManager: Changing view acls to: root
+spark-1       | 26/12/12 20:03:35 INFO SecurityManager: Changing modify acls to: root
+spark-1       | 26/12/12 20:03:35 INFO SecurityManager: Changing view acls groups to: 
+spark-1       | 26/12/12 20:03:35 INFO SecurityManager: Changing modify acls groups to: 
+spark-1       | 26/12/12 20:03:35 INFO SecurityManager: SecurityManager: authentication disabled; ui acls disabled; users with view permissions: root; groups with view permissions: EMPTY; users with modify permissions: root; groups with modify permissions: EMPTY
+spark-1       | 26/12/12 20:03:35 INFO Utils: Successfully started service 'sparkDriver' on port 41557.
+spark-1       | 26/12/12 20:03:35 INFO SparkEnv: Registering MapOutputTracker
+spark-1       | 26/12/12 20:03:36 INFO SparkEnv: Registering BlockManagerMaster
+spark-1       | 26/12/12 20:03:36 INFO BlockManagerMasterEndpoint: Using org.apache.spark.storage.DefaultTopologyMapper for getting topology information
+spark-1       | 26/12/12 20:03:36 INFO BlockManagerMasterEndpoint: BlockManagerMasterEndpoint up
+spark-1       | 26/12/12 20:03:36 INFO SparkEnv: Registering BlockManagerMasterHeartbeat
+spark-1       | 26/12/12 20:03:36 INFO DiskBlockManager: Created local directory at /tmp/blockmgr-cd49e45e-3d18-4d5b-887e-6243df45e878
+spark-1       | 26/12/12 20:03:36 INFO MemoryStore: MemoryStore started with capacity 434.4 MiB
+spark-1       | 26/12/12 20:03:36 INFO SparkEnv: Registering OutputCommitCoordinator
+spark-1       | 26/12/12 20:03:36 INFO JettyUtils: Start Jetty 127.0.0.1:4040 for SparkUI
+spark-1       | 26/12/12 20:03:36 INFO Utils: Successfully started service 'SparkUI' on port 4040.
+spark-1       | 26/12/12 20:03:36 INFO SparkContext: Added JAR file:///opt/ivy/jars/com.google.code.findbugs_jsr305-3.0.0.jar at spark://localhost:41557/jars/com.google.code.findbugs_jsr305-3.0.0.jar with timestamp 1797105815409
+spark-1       | 26/12/12 20:03:36 INFO SparkContext: Added JAR file:///opt/ivy/jars/commons-logging_commons-logging-1.1.3.jar at spark://localhost:41557/jars/commons-logging_commons-logging-1.1.3.jar with timestamp 1797105815409
+spark-1       | 26/12/12 20:03:36 INFO SparkContext: Added JAR file:///opt/ivy/jars/io.delta_delta-spark_2.12-3.3.2.jar at spark://localhost:41557/jars/io.delta_delta-spark_2.12-3.3.2.jar with timestamp 1797105815409
+spark-1       | 26/12/12 20:03:36 INFO SparkContext: Added JAR file:///opt/ivy/jars/io.delta_delta-storage-3.3.2.jar at spark://localhost:41557/jars/io.delta_delta-storage-3.3.2.jar with timestamp 1797105815409
+spark-1       | 26/12/12 20:03:36 INFO SparkContext: Added JAR file:///opt/ivy/jars/org.antlr_antlr4-runtime-4.9.3.jar at spark://localhost:41557/jars/org.antlr_antlr4-runtime-4.9.3.jar with timestamp 1797105815409
+spark-1       | 26/12/12 20:03:36 INFO SparkContext: Added JAR file:///opt/ivy/jars/org.apache.commons_commons-pool2-2.11.1.jar at spark://localhost:41557/jars/org.apache.commons_commons-pool2-2.11.1.jar with timestamp 1797105815409
+spark-1       | 26/12/12 20:03:36 INFO SparkContext: Added JAR file:///opt/ivy/jars/org.apache.hadoop_hadoop-client-api-3.3.4.jar at spark://localhost:41557/jars/org.apache.hadoop_hadoop-client-api-3.3.4.jar with timestamp 1797105815409
+spark-1       | 26/12/12 20:03:36 INFO SparkContext: Added JAR file:///opt/ivy/jars/org.apache.hadoop_hadoop-client-runtime-3.3.4.jar at spark://localhost:41557/jars/org.apache.hadoop_hadoop-client-runtime-3.3.4.jar with timestamp 1797105815409
+spark-1       | 26/12/12 20:03:36 INFO SparkContext: Added JAR file:///opt/ivy/jars/org.apache.kafka_kafka-clients-3.4.1.jar at spark://localhost:41557/jars/org.apache.kafka_kafka-clients-3.4.1.jar with timestamp 1797105815409
+spark-1       | 26/12/12 20:03:36 INFO SparkContext: Added JAR file:///opt/ivy/jars/org.apache.spark_spark-sql-kafka-0-10_2.12-3.5.6.jar at spark://localhost:41557/jars/org.apache.spark_spark-sql-kafka-0-10_2.12-3.5.6.jar with timestamp 1797105815409
+spark-1       | 26/12/12 20:03:36 INFO SparkContext: Added JAR file:///opt/ivy/jars/org.apache.spark_spark-token-provider-kafka-0-10_2.12-3.5.6.jar at spark://localhost:41557/jars/org.apache.spark_spark-token-provider-kafka-0-10_2.12-3.5.6.jar with timestamp 1797105815409
+spark-1       | 26/12/12 20:03:36 INFO SparkContext: Added JAR file:///opt/ivy/jars/org.lz4_lz4-java-1.8.0.jar at spark://localhost:41557/jars/org.lz4_lz4-java-1.8.0.jar with timestamp 1797105815409
+spark-1       | 26/12/12 20:03:36 INFO SparkContext: Added JAR file:///opt/ivy/jars/org.slf4j_slf4j-api-2.0.7.jar at spark://localhost:41557/jars/org.slf4j_slf4j-api-2.0.7.jar with timestamp 1797105815409
+spark-1       | 26/12/12 20:03:36 INFO SparkContext: Added JAR file:///opt/ivy/jars/org.xerial.snappy_snappy-java-1.1.10.5.jar at spark://localhost:41557/jars/org.xerial.snappy_snappy-java-1.1.10.5.jar with timestamp 1797105815409
+spark-1       | 26/12/12 20:03:36 INFO Executor: Starting executor ID driver on host localhost
+spark-1       | 26/12/12 20:03:36 INFO Executor: OS info Linux, 6.18.44-fc-v1607, amd64
+spark-1       | 26/12/12 20:03:36 INFO Executor: Java version 11.0.27
+spark-1       | 26/12/12 20:03:36 INFO Executor: Starting executor with user classpath (userClassPathFirst = false): ''
+spark-1       | 26/12/12 20:03:36 INFO Executor: Created or updated repl class loader org.apache.spark.util.MutableURLClassLoader@5b4197e for default.
+spark-1       | 26/12/12 20:03:36 INFO Executor: Fetching spark://localhost:41557/jars/org.lz4_lz4-java-1.8.0.jar with timestamp 1797105815409
+spark-1       | 26/12/12 20:03:36 INFO TransportClientFactory: Successfully created connection to localhost/127.0.0.1:41557 after 39 ms (0 ms spent in bootstraps)
+spark-1       | 26/12/12 20:03:36 INFO Utils: Fetching spark://localhost:41557/jars/org.lz4_lz4-java-1.8.0.jar to /tmp/spark-3cfa319e-fa4b-4783-acf2-946685e9a548/userFiles-312f27c7-ff04-4622-905f-6cfe7ec6cee5/fetchFileTemp2150414505354091824.tmp
+spark-1       | 26/12/12 20:03:36 INFO Executor: Adding file:/tmp/spark-3cfa319e-fa4b-4783-acf2-946685e9a548/userFiles-312f27c7-ff04-4622-905f-6cfe7ec6cee5/org.lz4_lz4-java-1.8.0.jar to class loader default
+spark-1       | 26/12/12 20:03:36 INFO Executor: Fetching spark://localhost:41557/jars/org.antlr_antlr4-runtime-4.9.3.jar with timestamp 1797105815409
+spark-1       | 26/12/12 20:03:36 INFO Utils: Fetching spark://localhost:41557/jars/org.antlr_antlr4-runtime-4.9.3.jar to /tmp/spark-3cfa319e-fa4b-4783-acf2-946685e9a548/userFiles-312f27c7-ff04-4622-905f-6cfe7ec6cee5/fetchFileTemp12307849092897241891.tmp
+spark-1       | 26/12/12 20:03:36 INFO Executor: Adding file:/tmp/spark-3cfa319e-fa4b-4783-acf2-946685e9a548/userFiles-312f27c7-ff04-4622-905f-6cfe7ec6cee5/org.antlr_antlr4-runtime-4.9.3.jar to class loader default
+spark-1       | 26/12/12 20:03:36 INFO Executor: Fetching spark://localhost:41557/jars/org.apache.commons_commons-pool2-2.11.1.jar with timestamp 1797105815409
+spark-1       | 26/12/12 20:03:36 INFO Utils: Fetching spark://localhost:41557/jars/org.apache.commons_commons-pool2-2.11.1.jar to /tmp/spark-3cfa319e-fa4b-4783-acf2-946685e9a548/userFiles-312f27c7-ff04-4622-905f-6cfe7ec6cee5/fetchFileTemp4848505959158802474.tmp
+spark-1       | 26/12/12 20:03:36 INFO Executor: Adding file:/tmp/spark-3cfa319e-fa4b-4783-acf2-946685e9a548/userFiles-312f27c7-ff04-4622-905f-6cfe7ec6cee5/org.apache.commons_commons-pool2-2.11.1.jar to class loader default
+spark-1       | 26/12/12 20:03:36 INFO Executor: Fetching spark://localhost:41557/jars/io.delta_delta-spark_2.12-3.3.2.jar with timestamp 1797105815409
+spark-1       | 26/12/12 20:03:36 INFO Utils: Fetching spark://localhost:41557/jars/io.delta_delta-spark_2.12-3.3.2.jar to /tmp/spark-3cfa319e-fa4b-4783-acf2-946685e9a548/userFiles-312f27c7-ff04-4622-905f-6cfe7ec6cee5/fetchFileTemp9606368751350996676.tmp
+spark-1       | 26/12/12 20:03:36 INFO Executor: Adding file:/tmp/spark-3cfa319e-fa4b-4783-acf2-946685e9a548/userFiles-312f27c7-ff04-4622-905f-6cfe7ec6cee5/io.delta_delta-spark_2.12-3.3.2.jar to class loader default
+spark-1       | 26/12/12 20:03:36 INFO Executor: Fetching spark://localhost:41557/jars/io.delta_delta-storage-3.3.2.jar with timestamp 1797105815409
+spark-1       | 26/12/12 20:03:36 INFO Utils: Fetching spark://localhost:41557/jars/io.delta_delta-storage-3.3.2.jar to /tmp/spark-3cfa319e-fa4b-4783-acf2-946685e9a548/userFiles-312f27c7-ff04-4622-905f-6cfe7ec6cee5/fetchFileTemp6931075112933994912.tmp
+spark-1       | 26/12/12 20:03:36 INFO Executor: Adding file:/tmp/spark-3cfa319e-fa4b-4783-acf2-946685e9a548/userFiles-312f27c7-ff04-4622-905f-6cfe7ec6cee5/io.delta_delta-storage-3.3.2.jar to class loader default
+spark-1       | 26/12/12 20:03:36 INFO Executor: Fetching spark://localhost:41557/jars/org.xerial.snappy_snappy-java-1.1.10.5.jar with timestamp 1797105815409
+spark-1       | 26/12/12 20:03:36 INFO Utils: Fetching spark://localhost:41557/jars/org.xerial.snappy_snappy-java-1.1.10.5.jar to /tmp/spark-3cfa319e-fa4b-4783-acf2-946685e9a548/userFiles-312f27c7-ff04-4622-905f-6cfe7ec6cee5/fetchFileTemp1231033422751601452.tmp
+spark-1       | 26/12/12 20:03:36 INFO Executor: Adding file:/tmp/spark-3cfa319e-fa4b-4783-acf2-946685e9a548/userFiles-312f27c7-ff04-4622-905f-6cfe7ec6cee5/org.xerial.snappy_snappy-java-1.1.10.5.jar to class loader default
+spark-1       | 26/12/12 20:03:36 INFO Executor: Fetching spark://localhost:41557/jars/com.google.code.findbugs_jsr305-3.0.0.jar with timestamp 1797105815409
+spark-1       | 26/12/12 20:03:36 INFO Utils: Fetching spark://localhost:41557/jars/com.google.code.findbugs_jsr305-3.0.0.jar to /tmp/spark-3cfa319e-fa4b-4783-acf2-946685e9a548/userFiles-312f27c7-ff04-4622-905f-6cfe7ec6cee5/fetchFileTemp16573329896791583571.tmp
+spark-1       | 26/12/12 20:03:36 INFO Executor: Adding file:/tmp/spark-3cfa319e-fa4b-4783-acf2-946685e9a548/userFiles-312f27c7-ff04-4622-905f-6cfe7ec6cee5/com.google.code.findbugs_jsr305-3.0.0.jar to class loader default
+spark-1       | 26/12/12 20:03:36 INFO Executor: Fetching spark://localhost:41557/jars/org.apache.hadoop_hadoop-client-runtime-3.3.4.jar with timestamp 1797105815409
+spark-1       | 26/12/12 20:03:36 INFO Utils: Fetching spark://localhost:41557/jars/org.apache.hadoop_hadoop-client-runtime-3.3.4.jar to /tmp/spark-3cfa319e-fa4b-4783-acf2-946685e9a548/userFiles-312f27c7-ff04-4622-905f-6cfe7ec6cee5/fetchFileTemp16628368686728042071.tmp
+spark-1       | 26/12/12 20:03:36 INFO Executor: Adding file:/tmp/spark-3cfa319e-fa4b-4783-acf2-946685e9a548/userFiles-312f27c7-ff04-4622-905f-6cfe7ec6cee5/org.apache.hadoop_hadoop-client-runtime-3.3.4.jar to class loader default
+spark-1       | 26/12/12 20:03:36 INFO Executor: Fetching spark://localhost:41557/jars/org.apache.kafka_kafka-clients-3.4.1.jar with timestamp 1797105815409
+spark-1       | 26/12/12 20:03:36 INFO Utils: Fetching spark://localhost:41557/jars/org.apache.kafka_kafka-clients-3.4.1.jar to /tmp/spark-3cfa319e-fa4b-4783-acf2-946685e9a548/userFiles-312f27c7-ff04-4622-905f-6cfe7ec6cee5/fetchFileTemp17960429211144647036.tmp
+spark-1       | 26/12/12 20:03:36 INFO Executor: Adding file:/tmp/spark-3cfa319e-fa4b-4783-acf2-946685e9a548/userFiles-312f27c7-ff04-4622-905f-6cfe7ec6cee5/org.apache.kafka_kafka-clients-3.4.1.jar to class loader default
+spark-1       | 26/12/12 20:03:36 INFO Executor: Fetching spark://localhost:41557/jars/commons-logging_commons-logging-1.1.3.jar with timestamp 1797105815409
+spark-1       | 26/12/12 20:03:36 INFO Utils: Fetching spark://localhost:41557/jars/commons-logging_commons-logging-1.1.3.jar to /tmp/spark-3cfa319e-fa4b-4783-acf2-946685e9a548/userFiles-312f27c7-ff04-4622-905f-6cfe7ec6cee5/fetchFileTemp4833423564025728998.tmp
+spark-1       | 26/12/12 20:03:36 INFO Executor: Adding file:/tmp/spark-3cfa319e-fa4b-4783-acf2-946685e9a548/userFiles-312f27c7-ff04-4622-905f-6cfe7ec6cee5/commons-logging_commons-logging-1.1.3.jar to class loader default
+spark-1       | 26/12/12 20:03:36 INFO Executor: Fetching spark://localhost:41557/jars/org.apache.hadoop_hadoop-client-api-3.3.4.jar with timestamp 1797105815409
+spark-1       | 26/12/12 20:03:36 INFO Utils: Fetching spark://localhost:41557/jars/org.apache.hadoop_hadoop-client-api-3.3.4.jar to /tmp/spark-3cfa319e-fa4b-4783-acf2-946685e9a548/userFiles-312f27c7-ff04-4622-905f-6cfe7ec6cee5/fetchFileTemp1254307755529586436.tmp
+spark-1       | 26/12/12 20:03:36 INFO Executor: Adding file:/tmp/spark-3cfa319e-fa4b-4783-acf2-946685e9a548/userFiles-312f27c7-ff04-4622-905f-6cfe7ec6cee5/org.apache.hadoop_hadoop-client-api-3.3.4.jar to class loader default
+spark-1       | 26/12/12 20:03:36 INFO Executor: Fetching spark://localhost:41557/jars/org.apache.spark_spark-sql-kafka-0-10_2.12-3.5.6.jar with timestamp 1797105815409
+spark-1       | 26/12/12 20:03:36 INFO Utils: Fetching spark://localhost:41557/jars/org.apache.spark_spark-sql-kafka-0-10_2.12-3.5.6.jar to /tmp/spark-3cfa319e-fa4b-4783-acf2-946685e9a548/userFiles-312f27c7-ff04-4622-905f-6cfe7ec6cee5/fetchFileTemp15731579880049484362.tmp
+spark-1       | 26/12/12 20:03:36 INFO Executor: Adding file:/tmp/spark-3cfa319e-fa4b-4783-acf2-946685e9a548/userFiles-312f27c7-ff04-4622-905f-6cfe7ec6cee5/org.apache.spark_spark-sql-kafka-0-10_2.12-3.5.6.jar to class loader default
+spark-1       | 26/12/12 20:03:36 INFO Executor: Fetching spark://localhost:41557/jars/org.slf4j_slf4j-api-2.0.7.jar with timestamp 1797105815409
+spark-1       | 26/12/12 20:03:36 INFO Utils: Fetching spark://localhost:41557/jars/org.slf4j_slf4j-api-2.0.7.jar to /tmp/spark-3cfa319e-fa4b-4783-acf2-946685e9a548/userFiles-312f27c7-ff04-4622-905f-6cfe7ec6cee5/fetchFileTemp15820994451763545500.tmp
+spark-1       | 26/12/12 20:03:36 INFO Executor: Adding file:/tmp/spark-3cfa319e-fa4b-4783-acf2-946685e9a548/userFiles-312f27c7-ff04-4622-905f-6cfe7ec6cee5/org.slf4j_slf4j-api-2.0.7.jar to class loader default
+spark-1       | 26/12/12 20:03:36 INFO Executor: Fetching spark://localhost:41557/jars/org.apache.spark_spark-token-provider-kafka-0-10_2.12-3.5.6.jar with timestamp 1797105815409
+spark-1       | 26/12/12 20:03:36 INFO Utils: Fetching spark://localhost:41557/jars/org.apache.spark_spark-token-provider-kafka-0-10_2.12-3.5.6.jar to /tmp/spark-3cfa319e-fa4b-4783-acf2-946685e9a548/userFiles-312f27c7-ff04-4622-905f-6cfe7ec6cee5/fetchFileTemp6122553586064788647.tmp
+spark-1       | 26/12/12 20:03:36 INFO Executor: Adding file:/tmp/spark-3cfa319e-fa4b-4783-acf2-946685e9a548/userFiles-312f27c7-ff04-4622-905f-6cfe7ec6cee5/org.apache.spark_spark-token-provider-kafka-0-10_2.12-3.5.6.jar to class loader default
+spark-1       | 26/12/12 20:03:36 INFO Utils: Successfully started service 'org.apache.spark.network.netty.NettyBlockTransferService' on port 41155.
+spark-1       | 26/12/12 20:03:36 INFO NettyBlockTransferService: Server created on localhost:41155
+spark-1       | 26/12/12 20:03:36 INFO BlockManager: Using org.apache.spark.storage.RandomBlockReplicationPolicy for block replication policy
+spark-1       | 26/12/12 20:03:36 INFO BlockManagerMaster: Registering BlockManager BlockManagerId(driver, localhost, 41155, None)
+spark-1       | 26/12/12 20:03:36 INFO BlockManagerMasterEndpoint: Registering block manager localhost:41155 with 434.4 MiB RAM, BlockManagerId(driver, localhost, 41155, None)
+spark-1       | 26/12/12 20:03:36 INFO BlockManagerMaster: Registered BlockManager BlockManagerId(driver, localhost, 41155, None)
+spark-1       | 26/12/12 20:03:36 INFO BlockManager: Initialized BlockManager: BlockManagerId(driver, localhost, 41155, None)
+spark-1       | 26/12/12 20:03:48 WARN ResolveWriteToStream: spark.sql.adaptive.enabled is not supported in streaming DataFrames/Datasets and will be disabled.
+spark-1       | 26/12/12 20:03:48 WARN ResolveWriteToStream: spark.sql.adaptive.enabled is not supported in streaming DataFrames/Datasets and will be disabled.
+spark-1       | 26/12/12 20:03:48 WARN ResolveWriteToStream: spark.sql.adaptive.enabled is not supported in streaming DataFrames/Datasets and will be disabled.
+spark-1       | 26/12/12 20:03:48 WARN AdminClientConfig: These configurations '[key.deserializer, value.deserializer, enable.auto.commit, max.poll.records, auto.offset.reset]' were supplied but are not used yet.
+spark-1       | 26/12/12 20:03:48 WARN ResolveWriteToStream: spark.sql.adaptive.enabled is not supported in streaming DataFrames/Datasets and will be disabled.
+spark-1       | 26/12/12 20:03:48 WARN SparkStringUtils: Truncated the string representation of a plan since it was too large. This behavior can be adjusted by setting 'spark.sql.debug.maxToStringFields'.
+spark-1       | 26/12/12 20:03:58 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 5000 milliseconds, but spent 10475 milliseconds
+spark-1       | 26/12/12 20:04:00 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 5000 milliseconds, but spent 11946 milliseconds
+spark-1       | 26/12/12 20:04:00 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 5000 milliseconds, but spent 12000 milliseconds
+spark-1       | 26/12/12 20:04:04 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 5000 milliseconds, but spent 6161 milliseconds
+spark-1       | 26/12/12 20:04:06 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 5000 milliseconds, but spent 6219 milliseconds
+spark-1       | 26/12/12 20:04:13 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 5000 milliseconds, but spent 24818 milliseconds
+spark-1       | 26/12/12 20:04:23 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 5000 milliseconds, but spent 6253 milliseconds
+spark-1       | 26/12/12 20:04:28 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 5000 milliseconds, but spent 5066 milliseconds
+spark-1       | 26/12/12 20:04:29 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 5000 milliseconds, but spent 5513 milliseconds
+spark-1       | 26/12/12 20:04:35 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 5000 milliseconds, but spent 20028 milliseconds
+spark-1       | 26/12/12 20:04:38 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 5000 milliseconds, but spent 5081 milliseconds
+spark-1       | 26/12/12 20:04:49 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 5000 milliseconds, but spent 10950 milliseconds
+spark-1       | 26/12/12 20:04:51 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 5000 milliseconds, but spent 5109 milliseconds
+spark-1       | 26/12/12 20:04:54 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 5000 milliseconds, but spent 9852 milliseconds
+spark-1       | 26/12/12 20:04:54 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 5000 milliseconds, but spent 19842 milliseconds
+spark-1       | 26/12/12 20:05:00 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 5000 milliseconds, but spent 6042 milliseconds
+spark-1       | 26/12/12 20:05:01 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 5000 milliseconds, but spent 9908 milliseconds
+spark-1       | 26/12/12 20:05:06 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 5000 milliseconds, but spent 5048 milliseconds
+spark-1       | 26/12/12 20:05:10 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 5000 milliseconds, but spent 5726 milliseconds
+spark-1       | 26/12/12 20:05:10 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 5000 milliseconds, but spent 5958 milliseconds
+spark-1       | 26/12/12 20:05:11 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 5000 milliseconds, but spent 5466 milliseconds
+spark-1       | 26/12/12 20:05:15 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 5000 milliseconds, but spent 21024 milliseconds
+spark-1       | 26/12/12 20:05:16 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 5000 milliseconds, but spent 5410 milliseconds
+spark-1       | 26/12/12 20:05:25 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 5000 milliseconds, but spent 5952 milliseconds
+spark-1       | 26/12/12 20:05:26 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 5000 milliseconds, but spent 6110 milliseconds
+spark-1       | 26/12/12 20:05:26 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 5000 milliseconds, but spent 6235 milliseconds
+spark-1       | 26/12/12 20:05:31 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 5000 milliseconds, but spent 5261 milliseconds
+spark-1       | 26/12/12 20:05:31 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 5000 milliseconds, but spent 5504 milliseconds
+spark-1       | 26/12/12 20:05:31 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 5000 milliseconds, but spent 5228 milliseconds
+spark-1       | 26/12/12 20:05:35 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 5000 milliseconds, but spent 19935 milliseconds
+spark-1       | 26/12/12 20:05:46 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 5000 milliseconds, but spent 10342 milliseconds
+spark-1       | 26/12/12 20:05:46 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 5000 milliseconds, but spent 6268 milliseconds
+spark-1       | 26/12/12 20:05:46 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 5000 milliseconds, but spent 6106 milliseconds
+spark-1       | 26/12/12 20:05:53 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 5000 milliseconds, but spent 17632 milliseconds
+spark-1       | 26/12/12 20:05:54 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 5000 milliseconds, but spent 7452 milliseconds
+spark-1       | 26/12/12 20:05:59 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 5000 milliseconds, but spent 5158 milliseconds
+spark-1       | 26/12/12 20:06:00 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 5000 milliseconds, but spent 5295 milliseconds
+spark-1       | 26/12/12 20:06:08 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 5000 milliseconds, but spent 5042 milliseconds
+spark-1       | 26/12/12 20:06:10 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 5000 milliseconds, but spent 16765 milliseconds
+spark-1       | 26/12/12 20:06:16 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 5000 milliseconds, but spent 5300 milliseconds
+spark-1       | 26/12/12 20:06:20 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 5000 milliseconds, but spent 5794 milliseconds
+spark-1       | 26/12/12 20:06:21 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 5000 milliseconds, but spent 11417 milliseconds
+spark-1       | 26/12/12 20:06:21 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 5000 milliseconds, but spent 5674 milliseconds
+spark-1       | 26/12/12 20:06:26 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 5000 milliseconds, but spent 5250 milliseconds
+spark-1       | 26/12/12 20:06:27 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 5000 milliseconds, but spent 6313 milliseconds
+spark-1       | 26/12/12 20:06:27 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 5000 milliseconds, but spent 5414 milliseconds
+spark-1       | 26/12/12 20:06:30 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 5000 milliseconds, but spent 20163 milliseconds
+spark-1       | 26/12/12 20:06:32 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 5000 milliseconds, but spent 5529 milliseconds
+spark-1       | 26/12/12 20:06:38 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 5000 milliseconds, but spent 5487 milliseconds
+spark-1       | 26/12/12 20:06:40 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 5000 milliseconds, but spent 5879 milliseconds
+spark-1       | 26/12/12 20:06:42 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 5000 milliseconds, but spent 11708 milliseconds
+spark-1       | 26/12/12 20:06:47 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 5000 milliseconds, but spent 5376 milliseconds
+spark-1       | 26/12/12 20:06:48 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 5000 milliseconds, but spent 9673 milliseconds
+spark-1       | 26/12/12 20:06:53 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 5000 milliseconds, but spent 22637 milliseconds
+spark-1       | 26/12/12 20:06:53 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 5000 milliseconds, but spent 5559 milliseconds
+spark-1       | 26/12/12 20:06:57 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 5000 milliseconds, but spent 5285 milliseconds
+spark-1       | 26/12/12 20:06:58 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 5000 milliseconds, but spent 5253 milliseconds
+spark-1       | 26/12/12 20:07:04 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 5000 milliseconds, but spent 6984 milliseconds
+spark-1       | 26/12/12 20:07:04 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 5000 milliseconds, but spent 5394 milliseconds
+spark-1       | 26/12/12 20:07:09 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 5000 milliseconds, but spent 5123 milliseconds
+spark-1       | 26/12/12 20:07:09 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 5000 milliseconds, but spent 5342 milliseconds
+spark-1       | 26/12/12 20:07:13 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 5000 milliseconds, but spent 20505 milliseconds
+spark-1       | 26/12/12 20:07:18 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 5000 milliseconds, but spent 5066 milliseconds
+spark-1       | 26/12/12 20:07:19 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 5000 milliseconds, but spent 5144 milliseconds
+spark-1       | 26/12/12 20:07:24 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 5000 milliseconds, but spent 5525 milliseconds
+spark-1       | 26/12/12 20:07:25 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 5000 milliseconds, but spent 5762 milliseconds
+spark-1       | 26/12/12 20:07:26 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 5000 milliseconds, but spent 11709 milliseconds
+spark-1       | 26/12/12 20:07:30 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 5000 milliseconds, but spent 5450 milliseconds
+spark-1       | 26/12/12 20:07:31 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 5000 milliseconds, but spent 5141 milliseconds
+spark-1       | 26/12/12 20:07:39 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 5000 milliseconds, but spent 10185 milliseconds
+spark-1       | 26/12/12 20:07:42 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 5000 milliseconds, but spent 28990 milliseconds
+spark-1       | 26/12/12 20:07:42 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 5000 milliseconds, but spent 7992 milliseconds
+spark-1       | 26/12/12 20:07:49 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 5000 milliseconds, but spent 6264 milliseconds
+spark-1       | 26/12/12 20:07:50 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 5000 milliseconds, but spent 5630 milliseconds
+spark-1       | 26/12/12 20:07:51 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 5000 milliseconds, but spent 5091 milliseconds
+kafka-1       | ===> User
+kafka-1       | uid=1000(appuser) gid=1000(appuser) groups=1000(appuser)
+kafka-1       | ===> Setting default values of environment variables if not already set.
+kafka-1       | CLUSTER_ID not set. Setting it to default value: "5L6g3nShT-eMCtK--X86sw"
+kafka-1       | ===> Configuring ...
+kafka-1       | Running in KRaft mode...
+kafka-1       | ===> Launching ... 
+kafka-1       | ===> Using provided cluster id 5L6g3nShT-eMCtK--X86sw ...
+kafka-1       | [0.002s][warning][cds] Unable to read generic CDS file map header from shared archive
+kafka-1       | [2026-12-12 20:03:20,192] INFO Registered kafka:type=kafka.Log4jController MBean (kafka.utils.Log4jControllerRegistration$)
+kafka-1       | [2026-12-12 20:03:20,422] INFO Setting -D jdk.tls.rejectClientInitiatedRenegotiation=true to disable client-initiated TLS renegotiation (org.apache.zookeeper.common.X509Util)
+kafka-1       | [2026-12-12 20:03:20,596] INFO Registered signal handlers for TERM, INT, HUP (org.apache.kafka.common.utils.LoggingSignalHandler)
+kafka-1       | [2026-12-12 20:03:20,599] INFO [ControllerServer id=1] Starting controller (kafka.server.ControllerServer)
+kafka-1       | [2026-12-12 20:03:20,968] INFO Updated connection-accept-rate max connection creation rate to 2147483647 (kafka.network.ConnectionQuotas)
+kafka-1       | [2026-12-12 20:03:21,002] INFO [SocketServer listenerType=CONTROLLER, nodeId=1] Created data-plane acceptor and processors for endpoint : ListenerName(CONTROLLER) (kafka.network.SocketServer)
+kafka-1       | [2026-12-12 20:03:21,004] INFO CONTROLLER: resolved wildcard host to eab185b363a3 (org.apache.kafka.metadata.ListenerInfo)
+kafka-1       | [2026-12-12 20:03:21,009] INFO authorizerStart completed for endpoint CONTROLLER. Endpoint is now READY. (org.apache.kafka.server.network.EndpointReadyFutures)
+kafka-1       | [2026-12-12 20:03:21,011] INFO [SharedServer id=1] Starting SharedServer (kafka.server.SharedServer)
+kafka-1       | [2026-12-12 20:03:21,077] INFO [LogLoader partition=__cluster_metadata-0, dir=/var/lib/kafka/data] Loading producer state till offset 0 with message format version 2 (kafka.log.UnifiedLog$)
+kafka-1       | [2026-12-12 20:03:21,078] INFO [LogLoader partition=__cluster_metadata-0, dir=/var/lib/kafka/data] Reloading from producer snapshot and rebuilding producer state from offset 0 (kafka.log.UnifiedLog$)
+kafka-1       | [2026-12-12 20:03:21,078] INFO [LogLoader partition=__cluster_metadata-0, dir=/var/lib/kafka/data] Producer state recovery took 0ms for snapshot load and 0ms for segment recovery from offset 0 (kafka.log.UnifiedLog$)
+kafka-1       | [2026-12-12 20:03:21,125] INFO Initialized snapshots with IDs SortedSet() from /var/lib/kafka/data/__cluster_metadata-0 (kafka.raft.KafkaMetadataLog$)
+kafka-1       | [2026-12-12 20:03:21,139] INFO [raft-expiration-reaper]: Starting (kafka.raft.TimingWheelExpirationService$ExpiredOperationReaper)
+kafka-1       | [2026-12-12 20:03:21,154] INFO [RaftManager id=1] Reading KRaft snapshot and log as part of the initialization (org.apache.kafka.raft.KafkaRaftClient)
+kafka-1       | [2026-12-12 20:03:21,156] INFO [RaftManager id=1] Starting voters are VoterSet(voters={1=VoterNode(voterKey=ReplicaKey(id=1, directoryId=Optional.empty), listeners=Endpoints(endpoints={ListenerName(CONTROLLER)=kafka/172.18.0.3:9093}), supportedKRaftVersion=SupportedVersionRange[min_version:0, max_version:0])}) (org.apache.kafka.raft.KafkaRaftClient)
+kafka-1       | [2026-12-12 20:03:21,157] INFO [RaftManager id=1] Starting request manager with static voters: [kafka:9093 (id: 1 rack: null)] (org.apache.kafka.raft.KafkaRaftClient)
+kafka-1       | [2026-12-12 20:03:21,163] INFO [RaftManager id=1] Attempting durable transition to Unattached(epoch=0, votedKey=null, voters=[1], electionTimeoutMs=1906, highWatermark=Optional.empty) from null (org.apache.kafka.raft.QuorumState)
+kafka-1       | [2026-12-12 20:03:21,296] INFO [RaftManager id=1] Completed transition to Unattached(epoch=0, votedKey=null, voters=[1], electionTimeoutMs=1906, highWatermark=Optional.empty) from null (org.apache.kafka.raft.QuorumState)
+kafka-1       | [2026-12-12 20:03:21,300] INFO [RaftManager id=1] Attempting durable transition to CandidateState(localId=1, localDirectoryId=XoBrFWbJ921qk12xWxe_rg,epoch=1, retries=1, voteStates={1=org.apache.kafka.raft.CandidateState$VoterState@44c13103}, highWatermark=Optional.empty, electionTimeoutMs=1853) from Unattached(epoch=0, votedKey=null, voters=[1], electionTimeoutMs=1906, highWatermark=Optional.empty) (org.apache.kafka.raft.QuorumState)
+kafka-1       | [2026-12-12 20:03:21,302] INFO [RaftManager id=1] Completed transition to CandidateState(localId=1, localDirectoryId=XoBrFWbJ921qk12xWxe_rg,epoch=1, retries=1, voteStates={1=org.apache.kafka.raft.CandidateState$VoterState@44c13103}, highWatermark=Optional.empty, electionTimeoutMs=1853) from Unattached(epoch=0, votedKey=null, voters=[1], electionTimeoutMs=1906, highWatermark=Optional.empty) (org.apache.kafka.raft.QuorumState)
+kafka-1       | [2026-12-12 20:03:21,306] INFO [RaftManager id=1] Attempting durable transition to Leader(localReplicaKey=ReplicaKey(id=1, directoryId=Optional[XoBrFWbJ921qk12xWxe_rg]), epoch=1, epochStartOffset=0, highWatermark=Optional.empty, voterStates={1=ReplicaState(replicaKey=ReplicaKey(id=1, directoryId=Optional.empty), endOffset=Optional.empty, lastFetchTimestamp=-1, lastCaughtUpTimestamp=-1, hasAcknowledgedLeader=true)}) from CandidateState(localId=1, localDirectoryId=XoBrFWbJ921qk12xWxe_rg,epoch=1, retries=1, voteStates={1=org.apache.kafka.raft.CandidateState$VoterState@44c13103}, highWatermark=Optional.empty, electionTimeoutMs=1853) (org.apache.kafka.raft.QuorumState)
+kafka-1       | [2026-12-12 20:03:21,308] INFO [RaftManager id=1] Completed transition to Leader(localReplicaKey=ReplicaKey(id=1, directoryId=Optional[XoBrFWbJ921qk12xWxe_rg]), epoch=1, epochStartOffset=0, highWatermark=Optional.empty, voterStates={1=ReplicaState(replicaKey=ReplicaKey(id=1, directoryId=Optional.empty), endOffset=Optional.empty, lastFetchTimestamp=-1, lastCaughtUpTimestamp=-1, hasAcknowledgedLeader=true)}) from CandidateState(localId=1, localDirectoryId=XoBrFWbJ921qk12xWxe_rg,epoch=1, retries=1, voteStates={1=org.apache.kafka.raft.CandidateState$VoterState@44c13103}, highWatermark=Optional.empty, electionTimeoutMs=1853) (org.apache.kafka.raft.QuorumState)
+kafka-1       | [2026-12-12 20:03:21,327] INFO [kafka-1-raft-outbound-request-thread]: Starting (org.apache.kafka.raft.KafkaNetworkChannel$SendThread)
+kafka-1       | [2026-12-12 20:03:21,328] INFO [kafka-1-raft-io-thread]: Starting (org.apache.kafka.raft.KafkaRaftClientDriver)
+kafka-1       | [2026-12-12 20:03:21,341] INFO [MetadataLoader id=1] initializeNewPublishers: the loader is still catching up because we still don't know the high water mark yet. (org.apache.kafka.image.loader.MetadataLoader)
+kafka-1       | [2026-12-12 20:03:21,343] INFO [ControllerServer id=1] Waiting for controller quorum voters future (kafka.server.ControllerServer)
+kafka-1       | [2026-12-12 20:03:21,343] INFO [ControllerServer id=1] Finished waiting for controller quorum voters future (kafka.server.ControllerServer)
+kafka-1       | [2026-12-12 20:03:21,353] INFO [RaftManager id=1] High watermark set to LogOffsetMetadata(offset=1, metadata=Optional[(segmentBaseOffset=0,relativePositionInSegment=91)]) for the first time for epoch 1 based on indexOfHw 0 and voters [ReplicaState(replicaKey=ReplicaKey(id=1, directoryId=Optional.empty), endOffset=Optional[LogOffsetMetadata(offset=1, metadata=Optional[(segmentBaseOffset=0,relativePositionInSegment=91)])], lastFetchTimestamp=-1, lastCaughtUpTimestamp=-1, hasAcknowledgedLeader=true)] (org.apache.kafka.raft.LeaderState)
+kafka-1       | [2026-12-12 20:03:21,363] INFO [RaftManager id=1] Registered the listener org.apache.kafka.image.loader.MetadataLoader@1001985677 (org.apache.kafka.raft.KafkaRaftClient)
+kafka-1       | [2026-12-12 20:03:21,366] INFO [RaftManager id=1] Setting the next offset of org.apache.kafka.image.loader.MetadataLoader@1001985677 to 0 since there are no snapshots (org.apache.kafka.raft.KafkaRaftClient)
+kafka-1       | [2026-12-12 20:03:21,372] INFO [MetadataLoader id=1] maybePublishMetadata(LOG_DELTA): The loader is still catching up because we have not loaded a controller record as of offset 0 and high water mark is 1 (org.apache.kafka.image.loader.MetadataLoader)
+kafka-1       | [2026-12-12 20:03:21,377] INFO [RaftManager id=1] Registered the listener org.apache.kafka.controller.QuorumController$QuorumMetaLogListener@147603480 (org.apache.kafka.raft.KafkaRaftClient)
+kafka-1       | [2026-12-12 20:03:21,378] INFO [RaftManager id=1] Setting the next offset of org.apache.kafka.controller.QuorumController$QuorumMetaLogListener@147603480 to 0 since there are no snapshots (org.apache.kafka.raft.KafkaRaftClient)
+kafka-1       | [2026-12-12 20:03:21,389] INFO [controller-1-ThrottledChannelReaper-Fetch]: Starting (kafka.server.ClientQuotaManager$ThrottledChannelReaper)
+kafka-1       | [2026-12-12 20:03:21,390] INFO [controller-1-ThrottledChannelReaper-Produce]: Starting (kafka.server.ClientQuotaManager$ThrottledChannelReaper)
+kafka-1       | [2026-12-12 20:03:21,391] INFO [controller-1-ThrottledChannelReaper-Request]: Starting (kafka.server.ClientQuotaManager$ThrottledChannelReaper)
+kafka-1       | [2026-12-12 20:03:21,398] INFO [controller-1-ThrottledChannelReaper-ControllerMutation]: Starting (kafka.server.ClientQuotaManager$ThrottledChannelReaper)
+kafka-1       | [2026-12-12 20:03:21,418] INFO [ExpirationReaper-1-AlterAcls]: Starting (kafka.server.DelayedOperationPurgatory$ExpiredOperationReaper)
+kafka-1       | [2026-12-12 20:03:21,426] INFO [MetadataLoader id=1] maybePublishMetadata(LOG_DELTA): The loader finished catching up to the current high water mark of 5 (org.apache.kafka.image.loader.MetadataLoader)
+kafka-1       | [2026-12-12 20:03:21,434] INFO [MetadataLoader id=1] InitializeNewPublishers: initializing SnapshotGenerator with a snapshot at offset 4 (org.apache.kafka.image.loader.MetadataLoader)
+kafka-1       | [2026-12-12 20:03:21,440] INFO [ControllerServer id=1] Waiting for the controller metadata publishers to be installed (kafka.server.ControllerServer)
+kafka-1       | [2026-12-12 20:03:21,440] INFO [ControllerServer id=1] Finished waiting for the controller metadata publishers to be installed (kafka.server.ControllerServer)
+kafka-1       | [2026-12-12 20:03:21,440] INFO [MetadataLoader id=1] InitializeNewPublishers: initializing KRaftMetadataCachePublisher with a snapshot at offset 4 (org.apache.kafka.image.loader.MetadataLoader)
+kafka-1       | [2026-12-12 20:03:21,440] INFO [MetadataLoader id=1] InitializeNewPublishers: initializing FeaturesPublisher with a snapshot at offset 4 (org.apache.kafka.image.loader.MetadataLoader)
+kafka-1       | [2026-12-12 20:03:21,440] INFO [ControllerServer id=1] Loaded new metadata Features(metadataVersion=3.9-IV0, finalizedFeatures={metadata.version=21}, finalizedFeaturesEpoch=4). (org.apache.kafka.metadata.publisher.FeaturesPublisher)
+kafka-1       | [2026-12-12 20:03:21,440] INFO [MetadataLoader id=1] InitializeNewPublishers: initializing ControllerRegistrationsPublisher with a snapshot at offset 4 (org.apache.kafka.image.loader.MetadataLoader)
+kafka-1       | [2026-12-12 20:03:21,440] INFO [MetadataLoader id=1] InitializeNewPublishers: initializing ControllerRegistrationManager with a snapshot at offset 4 (org.apache.kafka.image.loader.MetadataLoader)
+kafka-1       | [2026-12-12 20:03:21,440] INFO [SocketServer listenerType=CONTROLLER, nodeId=1] Enabling request processing. (kafka.network.SocketServer)
+kafka-1       | [2026-12-12 20:03:21,441] INFO [MetadataLoader id=1] InitializeNewPublishers: initializing DynamicConfigPublisher controller id=1 with a snapshot at offset 4 (org.apache.kafka.image.loader.MetadataLoader)
+kafka-1       | [2026-12-12 20:03:21,443] INFO [MetadataLoader id=1] InitializeNewPublishers: initializing DynamicClientQuotaPublisher controller id=1 with a snapshot at offset 4 (org.apache.kafka.image.loader.MetadataLoader)
+kafka-1       | [2026-12-12 20:03:21,444] INFO [MetadataLoader id=1] InitializeNewPublishers: initializing ScramPublisher controller id=1 with a snapshot at offset 4 (org.apache.kafka.image.loader.MetadataLoader)
+kafka-1       | [2026-12-12 20:03:21,446] INFO [MetadataLoader id=1] InitializeNewPublishers: initializing DelegationTokenPublisher controller id=1 with a snapshot at offset 4 (org.apache.kafka.image.loader.MetadataLoader)
+kafka-1       | [2026-12-12 20:03:21,447] INFO Awaiting socket connections on 0.0.0.0:9093. (kafka.network.DataPlaneAcceptor)
+kafka-1       | [2026-12-12 20:03:21,447] INFO [MetadataLoader id=1] InitializeNewPublishers: initializing ControllerMetadataMetricsPublisher with a snapshot at offset 4 (org.apache.kafka.image.loader.MetadataLoader)
+kafka-1       | [2026-12-12 20:03:21,448] INFO [MetadataLoader id=1] InitializeNewPublishers: initializing AclPublisher controller id=1 with a snapshot at offset 4 (org.apache.kafka.image.loader.MetadataLoader)
+kafka-1       | [2026-12-12 20:03:21,459] INFO [controller-1-to-controller-registration-channel-manager]: Starting (kafka.server.NodeToControllerRequestThread)
+kafka-1       | [2026-12-12 20:03:21,460] INFO [ControllerServer id=1] Waiting for all of the authorizer futures to be completed (kafka.server.ControllerServer)
+kafka-1       | [2026-12-12 20:03:21,460] INFO [ControllerServer id=1] Finished waiting for all of the authorizer futures to be completed (kafka.server.ControllerServer)
+kafka-1       | [2026-12-12 20:03:21,461] INFO [ControllerServer id=1] Waiting for all of the SocketServer Acceptors to be started (kafka.server.ControllerServer)
+kafka-1       | [2026-12-12 20:03:21,461] INFO [ControllerServer id=1] Finished waiting for all of the SocketServer Acceptors to be started (kafka.server.ControllerServer)
+kafka-1       | [2026-12-12 20:03:21,460] INFO [ControllerRegistrationManager id=1 incarnation=VBcdPejsRpaz93RAqD_DSw] initialized channel manager. (kafka.server.ControllerRegistrationManager)
+kafka-1       | [2026-12-12 20:03:21,461] INFO [controller-1-to-controller-registration-channel-manager]: Recorded new KRaft controller, from now on will use node kafka:9093 (id: 1 rack: null) (kafka.server.NodeToControllerRequestThread)
+kafka-1       | [2026-12-12 20:03:21,464] INFO [BrokerServer id=1] Transition from SHUTDOWN to STARTING (kafka.server.BrokerServer)
+kafka-1       | [2026-12-12 20:03:21,465] INFO [ControllerRegistrationManager id=1 incarnation=VBcdPejsRpaz93RAqD_DSw] sendControllerRegistration: attempting to send ControllerRegistrationRequestData(controllerId=1, incarnationId=VBcdPejsRpaz93RAqD_DSw, zkMigrationReady=false, listeners=[Listener(name='CONTROLLER', host='eab185b363a3', port=9093, securityProtocol=0)], features=[Feature(name='kraft.version', minSupportedVersion=0, maxSupportedVersion=1), Feature(name='metadata.version', minSupportedVersion=1, maxSupportedVersion=21)]) (kafka.server.ControllerRegistrationManager)
+kafka-1       | [2026-12-12 20:03:21,466] INFO [BrokerServer id=1] Starting broker (kafka.server.BrokerServer)
+kafka-1       | [2026-12-12 20:03:21,472] INFO [broker-1-ThrottledChannelReaper-Fetch]: Starting (kafka.server.ClientQuotaManager$ThrottledChannelReaper)
+kafka-1       | [2026-12-12 20:03:21,473] INFO [broker-1-ThrottledChannelReaper-Request]: Starting (kafka.server.ClientQuotaManager$ThrottledChannelReaper)
+kafka-1       | [2026-12-12 20:03:21,473] INFO [broker-1-ThrottledChannelReaper-Produce]: Starting (kafka.server.ClientQuotaManager$ThrottledChannelReaper)
+kafka-1       | [2026-12-12 20:03:21,475] INFO [broker-1-ThrottledChannelReaper-ControllerMutation]: Starting (kafka.server.ClientQuotaManager$ThrottledChannelReaper)
+kafka-1       | [2026-12-12 20:03:21,502] INFO [BrokerServer id=1] Waiting for controller quorum voters future (kafka.server.BrokerServer)
+kafka-1       | [2026-12-12 20:03:21,502] INFO [BrokerServer id=1] Finished waiting for controller quorum voters future (kafka.server.BrokerServer)
+kafka-1       | [2026-12-12 20:03:21,505] INFO [broker-1-to-controller-forwarding-channel-manager]: Starting (kafka.server.NodeToControllerRequestThread)
+kafka-1       | [2026-12-12 20:03:21,506] INFO [broker-1-to-controller-forwarding-channel-manager]: Recorded new KRaft controller, from now on will use node kafka:9093 (id: 1 rack: null) (kafka.server.NodeToControllerRequestThread)
+kafka-1       | [2026-12-12 20:03:21,521] INFO [client-metrics-reaper]: Starting (org.apache.kafka.server.util.timer.SystemTimerReaper$Reaper)
+kafka-1       | [2026-12-12 20:03:21,560] INFO Updated connection-accept-rate max connection creation rate to 2147483647 (kafka.network.ConnectionQuotas)
+kafka-1       | [2026-12-12 20:03:21,567] INFO [SocketServer listenerType=BROKER, nodeId=1] Created data-plane acceptor and processors for endpoint : ListenerName(PLAINTEXT) (kafka.network.SocketServer)
+kafka-1       | [2026-12-12 20:03:21,568] INFO Updated connection-accept-rate max connection creation rate to 2147483647 (kafka.network.ConnectionQuotas)
+kafka-1       | [2026-12-12 20:03:21,571] INFO [SocketServer listenerType=BROKER, nodeId=1] Created data-plane acceptor and processors for endpoint : ListenerName(EXTERNAL) (kafka.network.SocketServer)
+kafka-1       | [2026-12-12 20:03:21,578] INFO [broker-1-to-controller-alter-partition-channel-manager]: Starting (kafka.server.NodeToControllerRequestThread)
+kafka-1       | [2026-12-12 20:03:21,578] INFO [broker-1-to-controller-alter-partition-channel-manager]: Recorded new KRaft controller, from now on will use node kafka:9093 (id: 1 rack: null) (kafka.server.NodeToControllerRequestThread)
+kafka-1       | [2026-12-12 20:03:21,589] INFO [broker-1-to-controller-directory-assignments-channel-manager]: Starting (kafka.server.NodeToControllerRequestThread)
+kafka-1       | [2026-12-12 20:03:21,591] INFO [broker-1-to-controller-directory-assignments-channel-manager]: Recorded new KRaft controller, from now on will use node kafka:9093 (id: 1 rack: null) (kafka.server.NodeToControllerRequestThread)
+kafka-1       | [2026-12-12 20:03:21,603] INFO [ControllerRegistrationManager id=1 incarnation=VBcdPejsRpaz93RAqD_DSw] Our registration has been persisted to the metadata log. (kafka.server.ControllerRegistrationManager)
+kafka-1       | [2026-12-12 20:03:21,606] INFO [ExpirationReaper-1-Produce]: Starting (kafka.server.DelayedOperationPurgatory$ExpiredOperationReaper)
+kafka-1       | [2026-12-12 20:03:21,608] INFO [ControllerRegistrationManager id=1 incarnation=VBcdPejsRpaz93RAqD_DSw] RegistrationResponseHandler: controller acknowledged ControllerRegistrationRequest. (kafka.server.ControllerRegistrationManager)
+kafka-1       | [2026-12-12 20:03:21,608] INFO [ExpirationReaper-1-Fetch]: Starting (kafka.server.DelayedOperationPurgatory$ExpiredOperationReaper)
+kafka-1       | [2026-12-12 20:03:21,609] INFO [ExpirationReaper-1-DeleteRecords]: Starting (kafka.server.DelayedOperationPurgatory$ExpiredOperationReaper)
+kafka-1       | [2026-12-12 20:03:21,610] INFO [ExpirationReaper-1-ElectLeader]: Starting (kafka.server.DelayedOperationPurgatory$ExpiredOperationReaper)
+kafka-1       | [2026-12-12 20:03:21,610] INFO [ExpirationReaper-1-RemoteFetch]: Starting (kafka.server.DelayedOperationPurgatory$ExpiredOperationReaper)
+kafka-1       | [2026-12-12 20:03:21,632] INFO [ExpirationReaper-1-Heartbeat]: Starting (kafka.server.DelayedOperationPurgatory$ExpiredOperationReaper)
+kafka-1       | [2026-12-12 20:03:21,632] INFO [ExpirationReaper-1-Rebalance]: Starting (kafka.server.DelayedOperationPurgatory$ExpiredOperationReaper)
+kafka-1       | [2026-12-12 20:03:21,667] INFO Unable to read the broker epoch in /var/lib/kafka/data. (kafka.log.LogManager)
+kafka-1       | [2026-12-12 20:03:21,669] INFO [broker-1-to-controller-heartbeat-channel-manager]: Starting (kafka.server.NodeToControllerRequestThread)
+kafka-1       | [2026-12-12 20:03:21,670] INFO [broker-1-to-controller-heartbeat-channel-manager]: Recorded new KRaft controller, from now on will use node kafka:9093 (id: 1 rack: null) (kafka.server.NodeToControllerRequestThread)
+kafka-1       | [2026-12-12 20:03:21,673] INFO [BrokerLifecycleManager id=1] Incarnation fSihZ1pJRau2bg4beakLNQ of broker 1 in cluster 5L6g3nShT-eMCtK--X86sw is now STARTING. (kafka.server.BrokerLifecycleManager)
+kafka-1       | [2026-12-12 20:03:21,704] INFO [ExpirationReaper-1-AlterAcls]: Starting (kafka.server.DelayedOperationPurgatory$ExpiredOperationReaper)
+kafka-1       | [2026-12-12 20:03:21,718] INFO [BrokerLifecycleManager id=1] Successfully registered broker 1 with broker epoch 6 (kafka.server.BrokerLifecycleManager)
+kafka-1       | [2026-12-12 20:03:21,730] INFO [BrokerLifecycleManager id=1] The broker has caught up. Transitioning from STARTING to RECOVERY. (kafka.server.BrokerLifecycleManager)
+kafka-1       | [2026-12-12 20:03:21,737] INFO [BrokerServer id=1] Waiting for the broker metadata publishers to be installed (kafka.server.BrokerServer)
+kafka-1       | [2026-12-12 20:03:21,738] INFO [BrokerServer id=1] Finished waiting for the broker metadata publishers to be installed (kafka.server.BrokerServer)
+kafka-1       | [2026-12-12 20:03:21,738] INFO [BrokerServer id=1] Waiting for the controller to acknowledge that we are caught up (kafka.server.BrokerServer)
+kafka-1       | [2026-12-12 20:03:21,738] INFO [BrokerServer id=1] Finished waiting for the controller to acknowledge that we are caught up (kafka.server.BrokerServer)
+kafka-1       | [2026-12-12 20:03:21,738] INFO [BrokerServer id=1] Waiting for the initial broker metadata update to be published (kafka.server.BrokerServer)
+kafka-1       | [2026-12-12 20:03:21,738] INFO [MetadataLoader id=1] InitializeNewPublishers: initializing MetadataVersionPublisher(id=1) with a snapshot at offset 6 (org.apache.kafka.image.loader.MetadataLoader)
+kafka-1       | [2026-12-12 20:03:21,739] INFO [MetadataLoader id=1] InitializeNewPublishers: initializing BrokerMetadataPublisher with a snapshot at offset 6 (org.apache.kafka.image.loader.MetadataLoader)
+kafka-1       | [2026-12-12 20:03:21,740] INFO [BrokerMetadataPublisher id=1] Publishing initial metadata at offset OffsetAndEpoch(offset=6, epoch=1) with metadata.version 3.9-IV0. (kafka.server.metadata.BrokerMetadataPublisher)
+kafka-1       | [2026-12-12 20:03:21,741] INFO Loading logs from log dirs ArrayBuffer(/var/lib/kafka/data) (kafka.log.LogManager)
+kafka-1       | [2026-12-12 20:03:21,746] INFO [BrokerLifecycleManager id=1] The broker is in RECOVERY. (kafka.server.BrokerLifecycleManager)
+kafka-1       | [2026-12-12 20:03:21,747] INFO No logs found to be loaded in /var/lib/kafka/data (kafka.log.LogManager)
+kafka-1       | [2026-12-12 20:03:21,755] INFO Loaded 0 logs in 12ms (kafka.log.LogManager)
+kafka-1       | [2026-12-12 20:03:21,756] INFO Starting log cleanup with a period of 300000 ms. (kafka.log.LogManager)
+kafka-1       | [2026-12-12 20:03:21,757] INFO Starting log flusher with a default period of 9223372036854775807 ms. (kafka.log.LogManager)
+kafka-1       | [2026-12-12 20:03:21,842] INFO [kafka-log-cleaner-thread-0]: Starting (kafka.log.LogCleaner$CleanerThread)
+kafka-1       | [2026-12-12 20:03:21,853] INFO [LogDirFailureHandler]: Starting (kafka.server.ReplicaManager$LogDirFailureHandler)
+kafka-1       | [2026-12-12 20:03:21,854] INFO [AddPartitionsToTxnSenderThread-1]: Starting (kafka.server.AddPartitionsToTxnManager)
+kafka-1       | [2026-12-12 20:03:21,855] INFO [GroupCoordinator 1]: Starting up. (kafka.coordinator.group.GroupCoordinator)
+kafka-1       | [2026-12-12 20:03:21,858] INFO [GroupCoordinator 1]: Startup complete. (kafka.coordinator.group.GroupCoordinator)
+kafka-1       | [2026-12-12 20:03:21,859] INFO [TransactionCoordinator id=1] Starting up. (kafka.coordinator.transaction.TransactionCoordinator)
+kafka-1       | [2026-12-12 20:03:21,862] INFO [TxnMarkerSenderThread-1]: Starting (kafka.coordinator.transaction.TransactionMarkerChannelManager)
+kafka-1       | [2026-12-12 20:03:21,862] INFO [TransactionCoordinator id=1] Startup complete. (kafka.coordinator.transaction.TransactionCoordinator)
+kafka-1       | [2026-12-12 20:03:21,872] INFO [MetadataLoader id=1] InitializeNewPublishers: initializing BrokerRegistrationTracker(id=1) with a snapshot at offset 6 (org.apache.kafka.image.loader.MetadataLoader)
+kafka-1       | [2026-12-12 20:03:21,872] INFO [BrokerServer id=1] Finished waiting for the initial broker metadata update to be published (kafka.server.BrokerServer)
+kafka-1       | [2026-12-12 20:03:21,873] INFO KafkaConfig values: 
+kafka-1       | 	advertised.listeners = PLAINTEXT://kafka:9092,EXTERNAL://localhost:9092
+kafka-1       | 	alter.config.policy.class.name = null
+kafka-1       | 	alter.log.dirs.replication.quota.window.num = 11
+kafka-1       | 	alter.log.dirs.replication.quota.window.size.seconds = 1
+kafka-1       | 	authorizer.class.name = 
+kafka-1       | 	auto.create.topics.enable = false
+kafka-1       | 	auto.include.jmx.reporter = true
+kafka-1       | 	auto.leader.rebalance.enable = true
+kafka-1       | 	background.threads = 10
+kafka-1       | 	broker.heartbeat.interval.ms = 2000
+kafka-1       | 	broker.id = 1
+kafka-1       | 	broker.id.generation.enable = true
+kafka-1       | 	broker.rack = null
+kafka-1       | 	broker.session.timeout.ms = 9000
+kafka-1       | 	client.quota.callback.class = null
+kafka-1       | 	compression.gzip.level = -1
+kafka-1       | 	compression.lz4.level = 9
+kafka-1       | 	compression.type = producer
+kafka-1       | 	compression.zstd.level = 3
+kafka-1       | 	connection.failed.authentication.delay.ms = 100
+kafka-1       | 	connections.max.idle.ms = 600000
+kafka-1       | 	connections.max.reauth.ms = 0
+kafka-1       | 	control.plane.listener.name = null
+kafka-1       | 	controlled.shutdown.enable = true
+kafka-1       | 	controlled.shutdown.max.retries = 3
+kafka-1       | 	controlled.shutdown.retry.backoff.ms = 5000
+kafka-1       | 	controller.listener.names = CONTROLLER
+kafka-1       | 	controller.quorum.append.linger.ms = 25
+kafka-1       | 	controller.quorum.bootstrap.servers = []
+kafka-1       | 	controller.quorum.election.backoff.max.ms = 1000
+kafka-1       | 	controller.quorum.election.timeout.ms = 1000
+kafka-1       | 	controller.quorum.fetch.timeout.ms = 2000
+kafka-1       | 	controller.quorum.request.timeout.ms = 2000
+kafka-1       | 	controller.quorum.retry.backoff.ms = 20
+kafka-1       | 	controller.quorum.voters = [1@kafka:9093]
+kafka-1       | 	controller.quota.window.num = 11
+kafka-1       | 	controller.quota.window.size.seconds = 1
+kafka-1       | 	controller.socket.timeout.ms = 30000
+kafka-1       | 	create.topic.policy.class.name = null
+kafka-1       | 	default.replication.factor = 1
+kafka-1       | 	delegation.token.expiry.check.interval.ms = 3600000
+kafka-1       | 	delegation.token.expiry.time.ms = 86400000
+kafka-1       | 	delegation.token.master.key = null
+kafka-1       | 	delegation.token.max.lifetime.ms = 604800000
+kafka-1       | 	delegation.token.secret.key = null
+kafka-1       | 	delete.records.purgatory.purge.interval.requests = 1
+kafka-1       | 	delete.topic.enable = true
+kafka-1       | 	early.start.listeners = null
+kafka-1       | 	eligible.leader.replicas.enable = false
+kafka-1       | 	fetch.max.bytes = 57671680
+kafka-1       | 	fetch.purgatory.purge.interval.requests = 1000
+kafka-1       | 	group.consumer.assignors = [org.apache.kafka.coordinator.group.assignor.UniformAssignor, org.apache.kafka.coordinator.group.assignor.RangeAssignor]
+kafka-1       | 	group.consumer.heartbeat.interval.ms = 5000
+kafka-1       | 	group.consumer.max.heartbeat.interval.ms = 15000
+kafka-1       | 	group.consumer.max.session.timeout.ms = 60000
+kafka-1       | 	group.consumer.max.size = 2147483647
+kafka-1       | 	group.consumer.migration.policy = disabled
+kafka-1       | 	group.consumer.min.heartbeat.interval.ms = 5000
+kafka-1       | 	group.consumer.min.session.timeout.ms = 45000
+kafka-1       | 	group.consumer.session.timeout.ms = 45000
+kafka-1       | 	group.coordinator.append.linger.ms = 10
+kafka-1       | 	group.coordinator.new.enable = false
+kafka-1       | 	group.coordinator.rebalance.protocols = [classic]
+kafka-1       | 	group.coordinator.threads = 1
+kafka-1       | 	group.initial.rebalance.delay.ms = 3000
+kafka-1       | 	group.max.session.timeout.ms = 1800000
+kafka-1       | 	group.max.size = 2147483647
+kafka-1       | 	group.min.session.timeout.ms = 6000
+kafka-1       | 	group.share.delivery.count.limit = 5
+kafka-1       | 	group.share.enable = false
+kafka-1       | 	group.share.heartbeat.interval.ms = 5000
+kafka-1       | 	group.share.max.groups = 10
+kafka-1       | 	group.share.max.heartbeat.interval.ms = 15000
+kafka-1       | 	group.share.max.record.lock.duration.ms = 60000
+kafka-1       | 	group.share.max.session.timeout.ms = 60000
+kafka-1       | 	group.share.max.size = 200
+kafka-1       | 	group.share.min.heartbeat.interval.ms = 5000
+kafka-1       | 	group.share.min.record.lock.duration.ms = 15000
+kafka-1       | 	group.share.min.session.timeout.ms = 45000
+kafka-1       | 	group.share.partition.max.record.locks = 200
+kafka-1       | 	group.share.record.lock.duration.ms = 30000
+kafka-1       | 	group.share.session.timeout.ms = 45000
+kafka-1       | 	initial.broker.registration.timeout.ms = 60000
+kafka-1       | 	inter.broker.listener.name = PLAINTEXT
+kafka-1       | 	inter.broker.protocol.version = 3.9-IV0
+kafka-1       | 	kafka.metrics.polling.interval.secs = 10
+kafka-1       | 	kafka.metrics.reporters = []
+kafka-1       | 	leader.imbalance.check.interval.seconds = 300
+kafka-1       | 	leader.imbalance.per.broker.percentage = 10
+kafka-1       | 	listener.security.protocol.map = CONTROLLER:PLAINTEXT,PLAINTEXT:PLAINTEXT,EXTERNAL:PLAINTEXT
+kafka-1       | 	listeners = PLAINTEXT://:9092,CONTROLLER://:9093,EXTERNAL://:9094
+kafka-1       | 	log.cleaner.backoff.ms = 15000
+kafka-1       | 	log.cleaner.dedupe.buffer.size = 134217728
+kafka-1       | 	log.cleaner.delete.retention.ms = 86400000
+kafka-1       | 	log.cleaner.enable = true
+kafka-1       | 	log.cleaner.io.buffer.load.factor = 0.9
+kafka-1       | 	log.cleaner.io.buffer.size = 524288
+kafka-1       | 	log.cleaner.io.max.bytes.per.second = 1.7976931348623157E308
+kafka-1       | 	log.cleaner.max.compaction.lag.ms = 9223372036854775807
+kafka-1       | 	log.cleaner.min.cleanable.ratio = 0.5
+kafka-1       | 	log.cleaner.min.compaction.lag.ms = 0
+kafka-1       | 	log.cleaner.threads = 1
+kafka-1       | 	log.cleanup.policy = [delete]
+kafka-1       | 	log.dir = /tmp/kafka-logs
+kafka-1       | 	log.dir.failure.timeout.ms = 30000
+kafka-1       | 	log.dirs = /var/lib/kafka/data
+kafka-1       | 	log.flush.interval.messages = 9223372036854775807
+kafka-1       | 	log.flush.interval.ms = null
+kafka-1       | 	log.flush.offset.checkpoint.interval.ms = 60000
+kafka-1       | 	log.flush.scheduler.interval.ms = 9223372036854775807
+kafka-1       | 	log.flush.start.offset.checkpoint.interval.ms = 60000
+kafka-1       | 	log.index.interval.bytes = 4096
+kafka-1       | 	log.index.size.max.bytes = 10485760
+kafka-1       | 	log.initial.task.delay.ms = 30000
+kafka-1       | 	log.local.retention.bytes = -2
+kafka-1       | 	log.local.retention.ms = -2
+kafka-1       | 	log.message.downconversion.enable = true
+kafka-1       | 	log.message.format.version = 3.0-IV1
+kafka-1       | 	log.message.timestamp.after.max.ms = 9223372036854775807
+kafka-1       | 	log.message.timestamp.before.max.ms = 9223372036854775807
+kafka-1       | 	log.message.timestamp.difference.max.ms = 9223372036854775807
+kafka-1       | 	log.message.timestamp.type = CreateTime
+kafka-1       | 	log.preallocate = false
+kafka-1       | 	log.retention.bytes = -1
+kafka-1       | 	log.retention.check.interval.ms = 300000
+kafka-1       | 	log.retention.hours = 168
+kafka-1       | 	log.retention.minutes = null
+kafka-1       | 	log.retention.ms = null
+kafka-1       | 	log.roll.hours = 168
+kafka-1       | 	log.roll.jitter.hours = 0
+kafka-1       | 	log.roll.jitter.ms = null
+kafka-1       | 	log.roll.ms = null
+kafka-1       | 	log.segment.bytes = 1073741824
+kafka-1       | 	log.segment.delete.delay.ms = 60000
+kafka-1       | 	max.connection.creation.rate = 2147483647
+kafka-1       | 	max.connections = 2147483647
+kafka-1       | 	max.connections.per.ip = 2147483647
+kafka-1       | 	max.connections.per.ip.overrides = 
+kafka-1       | 	max.incremental.fetch.session.cache.slots = 1000
+kafka-1       | 	max.request.partition.size.limit = 2000
+kafka-1       | 	message.max.bytes = 1048588
+kafka-1       | 	metadata.log.dir = null
+kafka-1       | 	metadata.log.max.record.bytes.between.snapshots = 20971520
+kafka-1       | 	metadata.log.max.snapshot.interval.ms = 3600000
+kafka-1       | 	metadata.log.segment.bytes = 1073741824
+kafka-1       | 	metadata.log.segment.min.bytes = 8388608
+kafka-1       | 	metadata.log.segment.ms = 604800000
+kafka-1       | 	metadata.max.idle.interval.ms = 500
+kafka-1       | 	metadata.max.retention.bytes = 104857600
+kafka-1       | 	metadata.max.retention.ms = 604800000
+kafka-1       | 	metric.reporters = []
+kafka-1       | 	metrics.num.samples = 2
+kafka-1       | 	metrics.recording.level = INFO
+kafka-1       | 	metrics.sample.window.ms = 30000
+kafka-1       | 	min.insync.replicas = 1
+kafka-1       | 	node.id = 1
+kafka-1       | 	num.io.threads = 8
+kafka-1       | 	num.network.threads = 3
+kafka-1       | 	num.partitions = 1
+kafka-1       | 	num.recovery.threads.per.data.dir = 1
+kafka-1       | 	num.replica.alter.log.dirs.threads = null
+kafka-1       | 	num.replica.fetchers = 1
+kafka-1       | 	offset.metadata.max.bytes = 4096
+kafka-1       | 	offsets.commit.required.acks = -1
+kafka-1       | 	offsets.commit.timeout.ms = 5000
+kafka-1       | 	offsets.load.buffer.size = 5242880
+kafka-1       | 	offsets.retention.check.interval.ms = 600000
+kafka-1       | 	offsets.retention.minutes = 10080
+kafka-1       | 	offsets.topic.compression.codec = 0
+kafka-1       | 	offsets.topic.num.partitions = 50
+kafka-1       | 	offsets.topic.replication.factor = 1
+kafka-1       | 	offsets.topic.segment.bytes = 104857600
+kafka-1       | 	password.encoder.cipher.algorithm = AES/CBC/PKCS5Padding
+kafka-1       | 	password.encoder.iterations = 4096
+kafka-1       | 	password.encoder.key.length = 128
+kafka-1       | 	password.encoder.keyfactory.algorithm = null
+kafka-1       | 	password.encoder.old.secret = null
+kafka-1       | 	password.encoder.secret = null
+kafka-1       | 	principal.builder.class = class org.apache.kafka.common.security.authenticator.DefaultKafkaPrincipalBuilder
+kafka-1       | 	process.roles = [broker, controller]
+kafka-1       | 	producer.id.expiration.check.interval.ms = 600000
+kafka-1       | 	producer.id.expiration.ms = 86400000
+kafka-1       | 	producer.purgatory.purge.interval.requests = 1000
+kafka-1       | 	queued.max.request.bytes = -1
+kafka-1       | 	queued.max.requests = 500
+kafka-1       | 	quota.window.num = 11
+kafka-1       | 	quota.window.size.seconds = 1
+kafka-1       | 	remote.fetch.max.wait.ms = 500
+kafka-1       | 	remote.log.index.file.cache.total.size.bytes = 1073741824
+kafka-1       | 	remote.log.manager.copier.thread.pool.size = -1
+kafka-1       | 	remote.log.manager.copy.max.bytes.per.second = 9223372036854775807
+kafka-1       | 	remote.log.manager.copy.quota.window.num = 11
+kafka-1       | 	remote.log.manager.copy.quota.window.size.seconds = 1
+kafka-1       | 	remote.log.manager.expiration.thread.pool.size = -1
+kafka-1       | 	remote.log.manager.fetch.max.bytes.per.second = 9223372036854775807
+kafka-1       | 	remote.log.manager.fetch.quota.window.num = 11
+kafka-1       | 	remote.log.manager.fetch.quota.window.size.seconds = 1
+kafka-1       | 	remote.log.manager.task.interval.ms = 30000
+kafka-1       | 	remote.log.manager.task.retry.backoff.max.ms = 30000
+kafka-1       | 	remote.log.manager.task.retry.backoff.ms = 500
+kafka-1       | 	remote.log.manager.task.retry.jitter = 0.2
+kafka-1       | 	remote.log.manager.thread.pool.size = 10
+kafka-1       | 	remote.log.metadata.custom.metadata.max.bytes = 128
+kafka-1       | 	remote.log.metadata.manager.class.name = org.apache.kafka.server.log.remote.metadata.storage.TopicBasedRemoteLogMetadataManager
+kafka-1       | 	remote.log.metadata.manager.class.path = null
+kafka-1       | 	remote.log.metadata.manager.impl.prefix = rlmm.config.
+kafka-1       | 	remote.log.metadata.manager.listener.name = null
+kafka-1       | 	remote.log.reader.max.pending.tasks = 100
+kafka-1       | 	remote.log.reader.threads = 10
+kafka-1       | 	remote.log.storage.manager.class.name = null
+kafka-1       | 	remote.log.storage.manager.class.path = null
+kafka-1       | 	remote.log.storage.manager.impl.prefix = rsm.config.
+kafka-1       | 	remote.log.storage.system.enable = false
+kafka-1       | 	replica.fetch.backoff.ms = 1000
+kafka-1       | 	replica.fetch.max.bytes = 1048576
+kafka-1       | 	replica.fetch.min.bytes = 1
+kafka-1       | 	replica.fetch.response.max.bytes = 10485760
+kafka-1       | 	replica.fetch.wait.max.ms = 500
+kafka-1       | 	replica.high.watermark.checkpoint.interval.ms = 5000
+kafka-1       | 	replica.lag.time.max.ms = 30000
+kafka-1       | 	replica.selector.class = null
+kafka-1       | 	replica.socket.receive.buffer.bytes = 65536
+kafka-1       | 	replica.socket.timeout.ms = 30000
+kafka-1       | 	replication.quota.window.num = 11
+kafka-1       | 	replication.quota.window.size.seconds = 1
+kafka-1       | 	request.timeout.ms = 30000
+kafka-1       | 	reserved.broker.max.id = 1000
+kafka-1       | 	sasl.client.callback.handler.class = null
+kafka-1       | 	sasl.enabled.mechanisms = [GSSAPI]
+kafka-1       | 	sasl.jaas.config = null
+kafka-1       | 	sasl.kerberos.kinit.cmd = /usr/bin/kinit
+kafka-1       | 	sasl.kerberos.min.time.before.relogin = 60000
+kafka-1       | 	sasl.kerberos.principal.to.local.rules = [DEFAULT]
+kafka-1       | 	sasl.kerberos.service.name = null
+kafka-1       | 	sasl.kerberos.ticket.renew.jitter = 0.05
+kafka-1       | 	sasl.kerberos.ticket.renew.window.factor = 0.8
+kafka-1       | 	sasl.login.callback.handler.class = null
+kafka-1       | 	sasl.login.class = null
+kafka-1       | 	sasl.login.connect.timeout.ms = null
+kafka-1       | 	sasl.login.read.timeout.ms = null
+kafka-1       | 	sasl.login.refresh.buffer.seconds = 300
+kafka-1       | 	sasl.login.refresh.min.period.seconds = 60
+kafka-1       | 	sasl.login.refresh.window.factor = 0.8
+kafka-1       | 	sasl.login.refresh.window.jitter = 0.05
+kafka-1       | 	sasl.login.retry.backoff.max.ms = 10000
+kafka-1       | 	sasl.login.retry.backoff.ms = 100
+kafka-1       | 	sasl.mechanism.controller.protocol = GSSAPI
+kafka-1       | 	sasl.mechanism.inter.broker.protocol = GSSAPI
+kafka-1       | 	sasl.oauthbearer.clock.skew.seconds = 30
+kafka-1       | 	sasl.oauthbearer.expected.audience = null
+kafka-1       | 	sasl.oauthbearer.expected.issuer = null
+kafka-1       | 	sasl.oauthbearer.jwks.endpoint.refresh.ms = 3600000
+kafka-1       | 	sasl.oauthbearer.jwks.endpoint.retry.backoff.max.ms = 10000
+kafka-1       | 	sasl.oauthbearer.jwks.endpoint.retry.backoff.ms = 100
+kafka-1       | 	sasl.oauthbearer.jwks.endpoint.url = null
+kafka-1       | 	sasl.oauthbearer.scope.claim.name = scope
+kafka-1       | 	sasl.oauthbearer.sub.claim.name = sub
+kafka-1       | 	sasl.oauthbearer.token.endpoint.url = null
+kafka-1       | 	sasl.server.callback.handler.class = null
+kafka-1       | 	sasl.server.max.receive.size = 524288
+kafka-1       | 	security.inter.broker.protocol = PLAINTEXT
+kafka-1       | 	security.providers = null
+kafka-1       | 	server.max.startup.time.ms = 9223372036854775807
+kafka-1       | 	socket.connection.setup.timeout.max.ms = 30000
+kafka-1       | 	socket.connection.setup.timeout.ms = 10000
+kafka-1       | 	socket.listen.backlog.size = 50
+kafka-1       | 	socket.receive.buffer.bytes = 102400
+kafka-1       | 	socket.request.max.bytes = 104857600
+kafka-1       | 	socket.send.buffer.bytes = 102400
+kafka-1       | 	ssl.allow.dn.changes = false
+kafka-1       | 	ssl.allow.san.changes = false
+kafka-1       | 	ssl.cipher.suites = []
+kafka-1       | 	ssl.client.auth = none
+kafka-1       | 	ssl.enabled.protocols = [TLSv1.2, TLSv1.3]
+kafka-1       | 	ssl.endpoint.identification.algorithm = https
+kafka-1       | 	ssl.engine.factory.class = null
+kafka-1       | 	ssl.key.password = null
+kafka-1       | 	ssl.keymanager.algorithm = SunX509
+kafka-1       | 	ssl.keystore.certificate.chain = null
+kafka-1       | 	ssl.keystore.key = null
+kafka-1       | 	ssl.keystore.location = null
+kafka-1       | 	ssl.keystore.password = null
+kafka-1       | 	ssl.keystore.type = JKS
+kafka-1       | 	ssl.principal.mapping.rules = DEFAULT
+kafka-1       | 	ssl.protocol = TLSv1.3
+kafka-1       | 	ssl.provider = null
+kafka-1       | 	ssl.secure.random.implementation = null
+kafka-1       | 	ssl.trustmanager.algorithm = PKIX
+kafka-1       | 	ssl.truststore.certificates = null
+kafka-1       | 	ssl.truststore.location = null
+kafka-1       | 	ssl.truststore.password = null
+kafka-1       | 	ssl.truststore.type = JKS
+kafka-1       | 	telemetry.max.bytes = 1048576
+kafka-1       | 	transaction.abort.timed.out.transaction.cleanup.interval.ms = 10000
+kafka-1       | 	transaction.max.timeout.ms = 900000
+kafka-1       | 	transaction.partition.verification.enable = true
+kafka-1       | 	transaction.remove.expired.transaction.cleanup.interval.ms = 3600000
+kafka-1       | 	transaction.state.log.load.buffer.size = 5242880
+kafka-1       | 	transaction.state.log.min.isr = 1
+kafka-1       | 	transaction.state.log.num.partitions = 50
+kafka-1       | 	transaction.state.log.replication.factor = 1
+kafka-1       | 	transaction.state.log.segment.bytes = 104857600
+kafka-1       | 	transactional.id.expiration.ms = 604800000
+kafka-1       | 	unclean.leader.election.enable = false
+kafka-1       | 	unclean.leader.election.interval.ms = 300000
+kafka-1       | 	unstable.api.versions.enable = false
+kafka-1       | 	unstable.feature.versions.enable = false
+kafka-1       | 	zookeeper.clientCnxnSocket = null
+kafka-1       | 	zookeeper.connect = null
+kafka-1       | 	zookeeper.connection.timeout.ms = null
+kafka-1       | 	zookeeper.max.in.flight.requests = 10
+kafka-1       | 	zookeeper.metadata.migration.enable = false
+kafka-1       | 	zookeeper.metadata.migration.min.batch.size = 200
+kafka-1       | 	zookeeper.session.timeout.ms = 18000
+kafka-1       | 	zookeeper.set.acl = false
+kafka-1       | 	zookeeper.ssl.cipher.suites = null
+kafka-1       | 	zookeeper.ssl.client.enable = false
+kafka-1       | 	zookeeper.ssl.crl.enable = false
+kafka-1       | 	zookeeper.ssl.enabled.protocols = null
+kafka-1       | 	zookeeper.ssl.endpoint.identification.algorithm = HTTPS
+kafka-1       | 	zookeeper.ssl.keystore.location = null
+kafka-1       | 	zookeeper.ssl.keystore.password = null
+kafka-1       | 	zookeeper.ssl.keystore.type = null
+kafka-1       | 	zookeeper.ssl.ocsp.enable = false
+kafka-1       | 	zookeeper.ssl.protocol = TLSv1.2
+kafka-1       | 	zookeeper.ssl.truststore.location = null
+kafka-1       | 	zookeeper.ssl.truststore.password = null
+kafka-1       | 	zookeeper.ssl.truststore.type = null
+kafka-1       |  (kafka.server.KafkaConfig)
+kafka-1       | [2026-12-12 20:03:21,884] INFO [BrokerServer id=1] Waiting for the broker to be unfenced (kafka.server.BrokerServer)
+kafka-1       | [2026-12-12 20:03:21,924] INFO [BrokerLifecycleManager id=1] The broker has been unfenced. Transitioning from RECOVERY to RUNNING. (kafka.server.BrokerLifecycleManager)
+kafka-1       | [2026-12-12 20:03:21,925] INFO [BrokerServer id=1] Finished waiting for the broker to be unfenced (kafka.server.BrokerServer)
+kafka-1       | [2026-12-12 20:03:21,925] INFO authorizerStart completed for endpoint PLAINTEXT. Endpoint is now READY. (org.apache.kafka.server.network.EndpointReadyFutures)
+kafka-1       | [2026-12-12 20:03:21,925] INFO authorizerStart completed for endpoint EXTERNAL. Endpoint is now READY. (org.apache.kafka.server.network.EndpointReadyFutures)
+kafka-1       | [2026-12-12 20:03:21,926] INFO [SocketServer listenerType=BROKER, nodeId=1] Enabling request processing. (kafka.network.SocketServer)
+kafka-1       | [2026-12-12 20:03:21,926] INFO Awaiting socket connections on 0.0.0.0:9092. (kafka.network.DataPlaneAcceptor)
+kafka-1       | [2026-12-12 20:03:21,927] INFO Awaiting socket connections on 0.0.0.0:9094. (kafka.network.DataPlaneAcceptor)
+kafka-1       | [2026-12-12 20:03:21,929] INFO [BrokerServer id=1] Waiting for all of the authorizer futures to be completed (kafka.server.BrokerServer)
+kafka-1       | [2026-12-12 20:03:21,929] INFO [BrokerServer id=1] Finished waiting for all of the authorizer futures to be completed (kafka.server.BrokerServer)
+kafka-1       | [2026-12-12 20:03:21,929] INFO [BrokerServer id=1] Waiting for all of the SocketServer Acceptors to be started (kafka.server.BrokerServer)
+kafka-1       | [2026-12-12 20:03:21,929] INFO [BrokerServer id=1] Finished waiting for all of the SocketServer Acceptors to be started (kafka.server.BrokerServer)
+kafka-1       | [2026-12-12 20:03:21,929] INFO [BrokerServer id=1] Transition from STARTING to STARTED (kafka.server.BrokerServer)
+kafka-1       | [2026-12-12 20:03:21,930] INFO Kafka version: 3.9.1 (org.apache.kafka.common.utils.AppInfoParser)
+kafka-1       | [2026-12-12 20:03:21,930] INFO Kafka commitId: f745dfdcee2b9851 (org.apache.kafka.common.utils.AppInfoParser)
+kafka-1       | [2026-12-12 20:03:21,930] INFO Kafka startTimeMs: 1797105801929 (org.apache.kafka.common.utils.AppInfoParser)
+kafka-1       | [2026-12-12 20:03:21,931] INFO [KafkaRaftServer nodeId=1] Kafka Server started (kafka.server.KafkaRaftServer)
+kafka-1       | [2026-12-12 20:03:31,850] INFO [ReplicaFetcherManager on broker 1] Removed fetcher for partitions Set(playback-0, playback-1, playback-2) (kafka.server.ReplicaFetcherManager)
+kafka-1       | [2026-12-12 20:03:31,874] INFO [LogLoader partition=playback-0, dir=/var/lib/kafka/data] Loading producer state till offset 0 with message format version 2 (kafka.log.UnifiedLog$)
+kafka-1       | [2026-12-12 20:03:31,876] INFO Created log for partition playback-0 in /var/lib/kafka/data/playback-0 with properties {} (kafka.log.LogManager)
+kafka-1       | [2026-12-12 20:03:31,878] INFO [Partition playback-0 broker=1] No checkpointed highwatermark is found for partition playback-0 (kafka.cluster.Partition)
+kafka-1       | [2026-12-12 20:03:31,880] INFO [Partition playback-0 broker=1] Log loaded for partition playback-0 with initial high watermark 0 (kafka.cluster.Partition)
+kafka-1       | [2026-12-12 20:03:31,890] INFO [LogLoader partition=playback-1, dir=/var/lib/kafka/data] Loading producer state till offset 0 with message format version 2 (kafka.log.UnifiedLog$)
+kafka-1       | [2026-12-12 20:03:31,891] INFO Created log for partition playback-1 in /var/lib/kafka/data/playback-1 with properties {} (kafka.log.LogManager)
+kafka-1       | [2026-12-12 20:03:31,891] INFO [Partition playback-1 broker=1] No checkpointed highwatermark is found for partition playback-1 (kafka.cluster.Partition)
+kafka-1       | [2026-12-12 20:03:31,891] INFO [Partition playback-1 broker=1] Log loaded for partition playback-1 with initial high watermark 0 (kafka.cluster.Partition)
+kafka-1       | [2026-12-12 20:03:31,894] INFO [LogLoader partition=playback-2, dir=/var/lib/kafka/data] Loading producer state till offset 0 with message format version 2 (kafka.log.UnifiedLog$)
+kafka-1       | [2026-12-12 20:03:31,895] INFO Created log for partition playback-2 in /var/lib/kafka/data/playback-2 with properties {} (kafka.log.LogManager)
+kafka-1       | [2026-12-12 20:03:31,895] INFO [Partition playback-2 broker=1] No checkpointed highwatermark is found for partition playback-2 (kafka.cluster.Partition)
+kafka-1       | [2026-12-12 20:03:31,895] INFO [Partition playback-2 broker=1] Log loaded for partition playback-2 with initial high watermark 0 (kafka.cluster.Partition)
