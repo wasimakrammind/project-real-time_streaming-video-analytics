@@ -62,7 +62,7 @@ flow are in [docs/DATA_AND_CONTROLS.md](docs/DATA_AND_CONTROLS.md).
 | Historical reporting | Automatic SQL rollup every 30 seconds; dbt/DuckDB models and data tests |
 | Warehouse | Optional idempotent Snowflake gold loader, using your existing warehouse |
 | Operations | Health endpoint, Prometheus metrics/rules, incident runbook, Docker Compose |
-| Delivery | GitHub Actions tests/build, local Docker Terraform example |
+| Delivery | GitHub Actions tests/build, keyless continuous deployment to Cloud Run, local Docker Terraform example |
 
 The EWMA model detects deviations; it is **not a validated predictor of future user impact**. Synthetic tests do not establish production precision, recall, or detection lead time.
 
@@ -81,6 +81,8 @@ gcloud run deploy streamscope --source . --region us-central1 --allow-unauthenti
 ```
 
 The command prints a `https://streamscope-….run.app` URL. Cloud Build builds the `Dockerfile`; accept the prompts to enable the APIs and create the Artifact Registry repository. `--no-cpu-throttling` keeps the background generator running between page polls. `--max-instances 1` makes every visitor see the same SQLite state. Cloud Run's `/tmp` lives in memory, so retention is 10 minutes. The instance scales to zero after it has been idle for a while, and the next visitor starts it again from fresh data. Light demo traffic normally fits in Cloud Run's free monthly allowance, but CPU stays billed while an instance is up. Set a budget alert, and delete the service with `gcloud run services delete streamscope --region us-central1` when you no longer need it.
+
+**Continuous deployment from GitHub.** `.github/workflows/deploy.yml` redeploys the Cloud Run service whenever **Validate platform** passes on `main`, then smoke-tests `/health`. It authenticates with Workload Identity Federation, so no Google key is stored in GitHub. One-time setup, in Cloud Shell from the repo root: `bash scripts/setup-github-deploy.sh`. That creates a deploy-only service account and lets only this repository's `main` branch impersonate it. Manual runs: **Actions → Deploy to Cloud Run → Run workflow**.
 
 **Temporary link to the full Kafka/Spark stack (Cloudflare quick tunnel).** For a live interview, run the Docker stack on your machine and expose it without an account:
 
@@ -194,7 +196,7 @@ terraform -chdir=infra plan
 terraform -chdir=infra apply
 ```
 
-The GitHub Actions workflow runs unit tests, a scenario, dbt build/tests, Compose validation, a Docker image build, and Terraform validation. It builds an artifact but does not deploy or publish images.
+The GitHub Actions workflow runs unit tests, a scenario, dbt build/tests, Compose validation, a Docker image build, and Terraform validation. It builds an image but does not publish it; deployment is the separate **Deploy to Cloud Run** workflow, which runs after this one passes on `main`.
 
 A separate **Distributed acceptance** workflow can be launched manually in GitHub Actions. It boots Kafka/Spark/Delta, waits for a real alert and recovery, checks Delta transaction commits and Kafka topic metadata, then uploads evidence and container logs. Locally, the same check is `python scripts/verify_distributed.py` after Compose starts.
 

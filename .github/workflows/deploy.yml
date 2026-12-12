@@ -1,0 +1,57 @@
+name: Deploy to Cloud Run
+# Continuous delivery: after "Validate platform" passes on main, rebuild and roll out the public demo.
+# Authentication is keyless (Workload Identity Federation); see scripts/setup-github-deploy.sh.
+on:
+  workflow_run:
+    workflows: ["Validate platform"]
+    types: [completed]
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  id-token: write
+
+concurrency:
+  group: cloud-run-deploy
+  cancel-in-progress: false
+
+env:
+  PROJECT_ID: project-71fb348c-fc47-4d4c-98c
+  REGION: us-central1
+  SERVICE: streamscope
+  WORKLOAD_IDENTITY_PROVIDER: projects/224716698579/locations/global/workloadIdentityPools/github/providers/repo
+  SERVICE_ACCOUNT: github-deployer@project-71fb348c-fc47-4d4c-98c.iam.gserviceaccount.com
+
+jobs:
+  deploy:
+    if: github.event_name == 'workflow_dispatch' || (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.event == 'push')
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    environment:
+      name: production
+      url: ${{ steps.deploy.outputs.url }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.workflow_run.head_sha || github.sha }}
+      - uses: google-github-actions/auth@v2
+        with:
+          workload_identity_provider: ${{ env.WORKLOAD_IDENTITY_PROVIDER }}
+          service_account: ${{ env.SERVICE_ACCOUNT }}
+      - uses: google-github-actions/setup-gcloud@v2
+      - id: deploy
+        name: Build from source and deploy
+        run: |
+          gcloud run deploy "$SERVICE" --project "$PROJECT_ID" --region "$REGION" --source . --quiet \
+            --no-cpu-throttling --min-instances 0 --max-instances 1 --cpu 1 --memory 512Mi \
+            --set-env-vars RETENTION_MINUTES=10,SERVING_DB=/tmp/streamscope/serving.db
+          echo "url=$(gcloud run services describe "$SERVICE" --project "$PROJECT_ID" --region "$REGION" --format='value(status.url)')" >> "$GITHUB_OUTPUT"
+      - name: Smoke test
+        run: |
+          for attempt in 1 2 3 4 5 6; do
+            if curl -fsS "${{ steps.deploy.outputs.url }}/health"; then echo; exit 0; fi
+            sleep 10
+          done
+          echo "Health check failed after deploy" >&2
+          exit 1
