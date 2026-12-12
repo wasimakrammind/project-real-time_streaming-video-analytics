@@ -62,7 +62,7 @@ The EWMA model detects deviations; it is **not a validated predictor of future u
 **Google Cloud Run.** In [Cloud Shell](https://shell.cloud.google.com) (nothing to install), with a project that has billing enabled:
 
 ```sh
-git clone -b claude/verify-distributed-stack https://github.com/wasimakrammind/project-real-time_streaming-video-analytics
+git clone https://github.com/wasimakrammind/project-real-time_streaming-video-analytics
 cd project-real-time_streaming-video-analytics
 gcloud run deploy streamscope --source . --region us-central1 --allow-unauthenticated \
   --no-cpu-throttling --min-instances 0 --max-instances 1 --cpu 1 --memory 512Mi \
