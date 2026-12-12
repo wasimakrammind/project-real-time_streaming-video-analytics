@@ -1,0 +1,26 @@
+name: Validate platform
+on: [push, pull_request]
+jobs:
+  local-and-batch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.11'}
+      - run: pip install -e '.[batch]'
+      - run: python -m unittest discover -s tests -v
+      - run: python -m streamscope.cli demo --output data/demo.json
+      - run: python -m streamscope.cli export
+      - run: dbt build --profiles-dir .
+        working-directory: dbt
+      - run: docker compose config --quiet
+      - run: docker build -t streamscope:${{ github.sha }} .
+  terraform:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: hashicorp/setup-terraform@v3
+      - run: terraform init -backend=false
+        working-directory: infra
+      - run: terraform validate
+        working-directory: infra

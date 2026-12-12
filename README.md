@@ -1,0 +1,164 @@
+# StreamScope — Real-Time Video Analytics
+
+Turn synthetic playback telemetry into live quality-of-experience metrics, CDN incident alerts, and historical reports. Built as a streaming-video engineering portfolio project, inspired by large streaming services; it does **not** reproduce NBCUniversal's internal systems or use their data.
+
+![Architecture](docs/architecture.svg)
+
+## Run the working local demo
+
+Requires Python 3.11+. No pip install, Docker, cloud account, or credentials required.
+
+```sh
+python -m streamscope.cli serve
+```
+
+Open **http://localhost:8501**. Click **Inject CDN incident**, watch `cdn-b / us-east` degrade, then click **Restore delivery**. The rolling window takes up to a minute to recover. Stop the server with Ctrl+C. Use `--port 8503` if 8501 is occupied.
+
+The default rate is 60 events/second. Data persists in `data/serving.db`; use `--db data/new-demo.db` for a fresh run. SQLite is an intentional zero-dependency local substitute, not a Delta implementation. The dashboard identifies its active execution mode.
+
+```mermaid
+flowchart LR
+  G[Python synthetic playback / CDN telemetry] --> K[Kafka: playback / 3 partitions]
+  K --> B[Delta bronze: payload + offsets]
+  B --> S[Spark: validate + event-time dedup]
+  S --> Q[Delta quarantine: invalid records]
+  S --> V[Delta silver: typed playback events]
+  V --> W[Spark: 10s windows / 120s watermark]
+  W --> D[Delta gold: window aggregates]
+  W --> P[SQLite serving projection]
+  P --> UI[Live dashboard + incident controls]
+  P --> A[Alert evaluator + EWMA detector]
+  UI --> M[Prometheus scrape + rules]
+  P --> CSV[Gold CSV snapshot]
+  CSV --> DBT[dbt / DuckDB daily reports]
+  CSV --> SN[Optional Snowflake MERGE]
+```
+
+## What is implemented
+
+| Component | Implementation |
+|---|---|
+| Generator | Schema-versioned events, reproducible RNG, 3 streams, 3 regions, 2 CDNs, controlled incident |
+| Local processing | Transactional raw/clean/window tables; permanent event-ID dedup; 120-second late-data policy |
+| Distributed processing | Kafka → Spark Structured Streaming → Delta bronze/silver/gold, checkpoints, bounded dedup |
+| Live serving | Custom browser dashboard, 2-second refresh, 60-second KPIs, 10-minute trend chart |
+| Alerts | >3% rebuffer threshold, 30-sample minimum, <1.5% recovery, one active incident per CDN/region |
+| Anomaly detection | Per-CDN/region EWMA baseline and variance; z-score >3 after warm-up |
+| Historical reporting | Automatic SQL rollup every 30 seconds; dbt/DuckDB models and data tests |
+| Warehouse | Optional idempotent Snowflake gold loader, using your existing warehouse |
+| Operations | Health endpoint, Prometheus metrics/rules, incident runbook, Docker Compose |
+| Delivery | GitHub Actions tests/build, local Docker Terraform example |
+
+The EWMA model detects deviations; it is **not a validated predictor of future user impact**. Synthetic tests do not establish production precision, recall, or detection lead time.
+
+## Docker: Kafka + Spark + Delta
+
+Start Docker Desktop with Linux containers. Allow approximately 6 GB of available RAM and several GB of disk. First boot needs network access for images and Maven artifacts.
+
+On Windows, `./start-distributed.ps1` builds, starts, verifies and captures logs in one command. Run it from normal PowerShell if your agent sandbox cannot access Docker's named pipe.
+
+```sh
+docker compose up --build -d
+docker compose logs -f spark
+python scripts/verify_distributed.py
+```
+
+Open http://localhost:8501. In external mode, UI injection controls are disabled: the Kafka producer cycles through **60 seconds healthy → 90 seconds degraded → 90 seconds recovery**. Allow the Spark startup and initial batches to finish; `/health` returns 503 until telemetry arrives.
+
+Spark runs as `local[2]` inside one container. Kafka, Spark and the serving process are separate services; multi-node Spark deployment and high availability are outside this demo's scope.
+
+```sh
+docker compose --profile observability up -d
+# Prometheus: http://localhost:9090
+docker compose stop
+```
+
+Stop the standalone Python server first if it occupies port 8501. Named volumes retain Kafka logs, Delta tables/checkpoints and serving data across container restarts. Do not remove them if you need replay continuity. The Spark image uses Spark 3.5.6 and Delta 3.3.2, aligned with the [Delta compatibility matrix](https://docs.delta.io/releases/).
+
+## Tests and repeatable demonstration
+
+```sh
+python -m unittest discover -s tests -v
+python -m streamscope.cli demo --db data/scenario.db --output data/demo.json
+```
+
+The accelerated scenario processes 14,400 events: 60 seconds healthy, 70 seconds degraded, 110 seconds recovery. `docs/demo-evidence.json` records an executed scenario. Reusing a scenario database replays the same deterministic IDs; choose a new filename for a new independent run.
+
+See [validation status](docs/VALIDATION.md) for what was actually executed. Source code and configuration presence are not proof of successful external integration.
+
+## Batch / dbt
+
+```sh
+python -m venv .venv
+# Windows: .venv\Scripts\activate
+# macOS/Linux: source .venv/bin/activate
+pip install -e '.[batch]'
+python -m streamscope.cli export
+cd dbt
+dbt build --profiles-dir .
+```
+
+`daily_qoe` reports weighted rebuffer ratio, error rate, startup time and bitrate. Set `QOE_GOLD_CSV` and `QOE_DUCKDB_PATH` to absolute paths to override defaults. To run an automated export/dbt batch every five minutes from the repo root:
+
+```sh
+python -m pipelines.batch_loop --interval 300
+```
+
+For the distributed demo, export its serving projection first:
+
+```sh
+docker compose exec dashboard python -m streamscope.cli export --output /data/gold.csv
+docker compose cp dashboard:/data/gold.csv data/gold.csv
+```
+
+The local serving snapshot is a convenience for this small demo. A production batch job should read Delta gold directly and reconcile completeness before warehouse loading.
+
+## Optional Snowflake
+
+Install `pip install -e '.[snowflake]'`. Set `SNOWFLAKE_ACCOUNT`, `SNOWFLAKE_USER`, `SNOWFLAKE_PASSWORD`, `SNOWFLAKE_WAREHOUSE`, `SNOWFLAKE_DATABASE`, `SNOWFLAKE_SCHEMA` in your environment, then:
+
+```sh
+python -m streamscope.cli export
+python -m pipelines.load_snowflake --input data/gold.csv
+```
+
+The loader creates `QOE_GOLD` if missing, stages a CSV snapshot, and merges on window/stream/region/CDN. Repeated snapshots overwrite matching aggregates. It uses existing compute, which may incur charges; no cloud resources are provisioned automatically. Use your organization's supported authentication method for production, and do not commit secrets. The dbt project targets local DuckDB; a Snowflake dbt target is not supplied.
+
+`warehouse/reporting.sql` supplies the Snowflake daily reporting view and duplicate-key audit. The dashboard reads the local serving projection; Snowflake is a historical reporting sink, not a prerequisite for live alerts.
+
+## Terraform and CI
+
+`infra/` provisions one local Docker demo container and persistent volume on port 8502. It is a small, no-cloud IaC example, not an AWS deployment.
+
+```sh
+terraform -chdir=infra init
+terraform -chdir=infra plan
+terraform -chdir=infra apply
+```
+
+The GitHub Actions workflow runs unit tests, a scenario, dbt build/tests, Compose validation, a Docker image build, and Terraform validation. It builds an artifact but does not deploy or publish images. Initialize/push this folder to your own GitHub repository when ready; no remote repository has been created by this project.
+
+A separate **Distributed acceptance** workflow can be launched manually in GitHub Actions. It boots Kafka/Spark/Delta, waits for a real alert and recovery, checks Delta transaction commits and Kafka topic metadata, then uploads evidence and container logs. Locally, the same check is `python scripts/verify_distributed.py` after Compose starts.
+
+### Live observability
+
+`/metrics` exposes `streamscope_playback_events_per_second` (recent accepted observations divided by 60), `streamscope_event_age_seconds` (age of the latest accepted source event), rebuffer ratios, staleness and firing-alert count. In distributed mode it also exposes per-query Spark input rate and batch duration, plus `streamscope_spark_kafka_offset_backlog` when Kafka progress provides latest/end offsets. Event age is a freshness measure, not broker lag; the backlog metric uses partition offsets. The dashboard footer shows throughput and event age.
+
+## Trade-offs and delivery semantics
+
+Kafka makes partitions, offsets, retention and replay visible in a local demo; Kinesis would simplify AWS-managed operations but add cloud coupling and cost. A single Kafka broker has no high availability. Spark checkpoints and native Delta streaming writes support restart recovery; `foreachBatch` is at-least-once, so gold and serving writes overwrite full aggregates using stable window keys. A failed SQLite projection causes the batch to retry after Delta has committed, converging on replay; the two stores are not one atomic transaction. The 120-second watermark bounds Spark state but can discard older events; bounded dedup does not promise permanent uniqueness after state eviction. The local engine keeps permanent event-ID uniqueness and rejects events older than its prior batch watermark, so it is not a byte-for-byte Spark emulator. Ten-second windows favor a quick demo over compute efficiency. SQLite, local disks and a single driver keep cost low but limit throughput and availability. For production use object storage, a replicated serving database, partition-aware load testing, authenticated services, retention jobs and monitored recovery procedures. See [Spark's documented watermark and foreachBatch semantics](https://spark.apache.org/docs/3.5.6/structured-streaming-programming-guide.html).
+
+## Project map
+
+```text
+streamscope/              generator, local engine, API, dashboard
+pipelines/               Kafka producer, Spark job, dbt loop, Snowflake loader
+dbt/                     historical models and data tests
+observability/           Prometheus scrape configuration and alert rules
+infra/                   Terraform local Docker deployment
+tests/                   behavioral pipeline tests
+docs/                    architecture, runbook, demo and validation evidence
+.github/workflows/       CI validation and image build
+```
+
+Read the [three-minute demo script](docs/DEMO.md) and [incident runbook](docs/RUNBOOK.md) before presenting.

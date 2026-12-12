@@ -1,0 +1,9 @@
+name: streamscope
+version: '1.0.0'
+config-version: 2
+profile: streamscope
+model-paths: [models]
+test-paths: [tests]
+models:
+  streamscope:
+    +materialized: table

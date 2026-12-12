@@ -1,0 +1,16 @@
+version: 2
+models:
+  - name: stg_qoe_windows
+    columns:
+      - name: window_start
+        tests: [not_null]
+      - name: stream
+        tests: [not_null]
+  - name: daily_qoe
+    columns:
+      - name: day
+        tests: [not_null]
+      - name: region
+        tests: [not_null]
+      - name: cdn
+        tests: [not_null]

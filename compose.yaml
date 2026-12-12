@@ -1,0 +1,59 @@
+services:
+  kafka:
+    image: apache/kafka:3.9.1
+    ports: ["127.0.0.1:9092:9094"]
+    environment:
+      KAFKA_NODE_ID: 1
+      KAFKA_PROCESS_ROLES: broker,controller
+      KAFKA_LISTENERS: PLAINTEXT://:9092,CONTROLLER://:9093,EXTERNAL://:9094
+      KAFKA_ADVERTISED_LISTENERS: PLAINTEXT://kafka:9092,EXTERNAL://localhost:9092
+      KAFKA_LISTENER_SECURITY_PROTOCOL_MAP: CONTROLLER:PLAINTEXT,PLAINTEXT:PLAINTEXT,EXTERNAL:PLAINTEXT
+      KAFKA_CONTROLLER_LISTENER_NAMES: CONTROLLER
+      KAFKA_INTER_BROKER_LISTENER_NAME: PLAINTEXT
+      KAFKA_CONTROLLER_QUORUM_VOTERS: 1@kafka:9093
+      KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: 1
+      KAFKA_TRANSACTION_STATE_LOG_REPLICATION_FACTOR: 1
+      KAFKA_TRANSACTION_STATE_LOG_MIN_ISR: 1
+      KAFKA_AUTO_CREATE_TOPICS_ENABLE: 'false'
+      KAFKA_LOG_DIRS: /tmp/kraft-combined-logs
+    volumes: ["kafka-data:/tmp/kraft-combined-logs"]
+    healthcheck:
+      test: ["CMD-SHELL", "/opt/kafka/bin/kafka-topics.sh --bootstrap-server localhost:9092 --list"]
+      interval: 10s
+      timeout: 10s
+      retries: 20
+  init-topic:
+    image: apache/kafka:3.9.1
+    depends_on:
+      kafka: {condition: service_healthy}
+    entrypoint: /opt/kafka/bin/kafka-topics.sh
+    command: ["--bootstrap-server","kafka:9092","--create","--if-not-exists","--topic","playback","--partitions","3","--replication-factor","1"]
+  producer:
+    build: .
+    command: ["python","-m","pipelines.producer"]
+    environment: {KAFKA_BOOTSTRAP: "kafka:9092", EVENT_RATE: "60"}
+    depends_on:
+      init-topic: {condition: service_completed_successfully}
+    restart: unless-stopped
+  spark:
+    build: {context: ., dockerfile: Dockerfile.spark}
+    environment: {KAFKA_BOOTSTRAP: "kafka:9092", LAKE_ROOT: /data/lakehouse, SERVING_DB: /data/serving.db}
+    volumes: ["analytics-data:/data"]
+    depends_on:
+      init-topic: {condition: service_completed_successfully}
+    restart: unless-stopped
+  dashboard:
+    build: .
+    command: ["python","-m","streamscope.cli","serve","--external","--host","0.0.0.0"]
+    environment: {SERVING_DB: /data/serving.db}
+    volumes: ["analytics-data:/data"]
+    ports: ["127.0.0.1:8501:8501"]
+    restart: unless-stopped
+  prometheus:
+    image: prom/prometheus:v3.3.0
+    profiles: ["observability"]
+    volumes: ["./observability/prometheus.yml:/etc/prometheus/prometheus.yml:ro", "./observability/alerts.yml:/etc/prometheus/alerts.yml:ro"]
+    ports: ["127.0.0.1:9090:9090"]
+volumes:
+  kafka-data:
+  analytics-data:

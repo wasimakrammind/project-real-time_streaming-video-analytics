@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "streamscope-video-analytics"
+version = "0.1.0"
+description = "Local streaming QoE telemetry, incident detection and lakehouse reference platform"
+requires-python = ">=3.11"
+dependencies = []
+
+[project.optional-dependencies]
+kafka = ["kafka-python==2.2.15"]
+batch = ["dbt-core==1.9.10", "dbt-duckdb==1.9.6", "duckdb==1.2.2"]
+snowflake = ["snowflake-connector-python>=3.12,<5"]
+
+[project.scripts]
+streamscope = "streamscope.cli:main"
+
+[tool.setuptools.package-data]
+streamscope = ["static/*"]
+
+[tool.setuptools.packages.find]
+include = ["streamscope*", "pipelines*"]

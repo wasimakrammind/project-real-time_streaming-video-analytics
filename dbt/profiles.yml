@@ -1,0 +1,9 @@
+streamscope:
+  target: local
+  outputs:
+    local:
+      type: duckdb
+      path: "{{ env_var('QOE_DUCKDB_PATH', '../data/analytics.duckdb') }}"
+      threads: 2
+      settings:
+        TimeZone: UTC

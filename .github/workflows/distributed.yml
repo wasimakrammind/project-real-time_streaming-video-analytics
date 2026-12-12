@@ -1,0 +1,24 @@
+name: Distributed acceptance
+on:
+  workflow_dispatch:
+jobs:
+  kafka-spark-delta:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.11'}
+      - run: docker compose up --build -d
+      - run: python scripts/verify_distributed.py --timeout 900
+      - if: always()
+        run: docker compose logs --no-color > compose.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: distributed-evidence
+          path: |
+            docs/distributed-evidence.json
+            compose.log
+      - if: always()
+        run: docker compose down

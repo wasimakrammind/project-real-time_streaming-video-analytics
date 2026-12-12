@@ -1,0 +1,19 @@
+groups:
+  - name: video-qoe
+    rules:
+      - alert: PlaybackRebuffering
+        expr: streamscope_rebuffer_ratio > 0.03
+        for: 15s
+        labels: {severity: warning}
+        annotations:
+          summary: 'Playback degradation on {{ $labels.cdn }} / {{ $labels.region }}'
+      - alert: TelemetryStale
+        expr: streamscope_ingest_stale == 1
+        for: 30s
+        labels: {severity: critical}
+        annotations: {summary: 'No fresh serving update for more than 15 seconds'}
+      - alert: DashboardUnavailable
+        expr: up{job="streamscope"} == 0
+        for: 30s
+        labels: {severity: critical}
+        annotations: {summary: 'StreamScope metrics endpoint is unreachable'}
