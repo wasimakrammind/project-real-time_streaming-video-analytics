@@ -1,0 +1,16 @@
+# One-click public demo on Render's free plan (Blueprint).
+# Runs the self-contained Python engine: live synthetic telemetry, incident buttons, alerts.
+# Kafka / Spark / Delta need far more memory than a free instance; run them with Docker Compose.
+services:
+  - type: web
+    name: streamscope
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /health
+    autoDeploy: true
+    envVars:
+      - key: RETENTION_MINUTES
+        value: "30"
+      - key: SERVING_DB
+        value: /tmp/streamscope/serving.db

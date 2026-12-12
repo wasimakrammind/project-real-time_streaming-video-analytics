@@ -43,6 +43,8 @@ def serve(args):
                 state['signals'] = signals
             if tick % 30 == 0:
                 store.batch()
+            if args.retention_minutes and tick % 60 == 0:
+                store.prune(now, raw_minutes=args.retention_minutes)
             tick += 1
             stop.wait(1)
 
@@ -126,7 +128,10 @@ def main():
     parser.add_argument('command',choices=['serve','batch','export','demo'],nargs='?',default='serve')
     parser.add_argument('--db',default=os.getenv('SERVING_DB','data/serving.db'))
     parser.add_argument('--host',default='127.0.0.1')
-    parser.add_argument('--port',type=int,default=8501)
+    # Hosting platforms (Render, Railway, Fly.io) assign the listening port through PORT.
+    parser.add_argument('--port',type=int,default=int(os.getenv('PORT','8501')))
+    parser.add_argument('--retention-minutes',type=int,default=int(os.getenv('RETENTION_MINUTES','0')),
+                        help='Delete raw/clean events older than this (0 keeps everything); for always-on hosting')
     parser.add_argument('--rate',type=int,default=60)
     parser.add_argument('--external',action='store_true')
     parser.add_argument('--output',default='data/gold.csv')

@@ -55,6 +55,19 @@ flowchart LR
 
 The EWMA model detects deviations; it is **not a validated predictor of future user impact**. Synthetic tests do not establish production precision, recall, or detection lead time.
 
+## Share it publicly
+
+**Permanent free link (Render).** `render.yaml` deploys the self-contained Python engine as a free web service: live synthetic telemetry, the **Inject CDN incident** button, alerts and anomaly signals. Fork or push this repo to GitHub, then in Render choose **New → Blueprint**, select the repository and click **Apply**. Render builds the `Dockerfile`, sets `PORT`, and serves the dashboard at `https://<service-name>.onrender.com`. Free instances sleep after about 15 minutes without visitors; the first request after that takes about a minute to wake the service and starts from fresh data. `RETENTION_MINUTES=30` keeps the SQLite file bounded by deleting raw and clean events older than 30 minutes. Kafka, Spark and Delta need more memory than a free instance offers, so the hosted link shows the local engine; the dashboard labels its mode.
+
+**Temporary link to the full Kafka/Spark stack (Cloudflare quick tunnel).** For a live interview, run the Docker stack on your machine and expose it without an account:
+
+```sh
+winget install --id Cloudflare.cloudflared   # Windows; macOS: brew install cloudflared
+cloudflared tunnel --url http://localhost:8501
+```
+
+It prints a random `https://….trycloudflare.com` URL that works while the command runs. Anyone with the link can view the dashboard, so close the tunnel (Ctrl+C) when you are done.
+
 ## Docker: Kafka + Spark + Delta
 
 Start Docker Desktop with Linux containers. Allow approximately 6 GB of available RAM and several GB of disk. The first build needs network access to pull the images and resolve the Spark Kafka/Delta jars from Maven. The jars are baked into the Spark image at build time, so container start-up and restarts need no Maven access.

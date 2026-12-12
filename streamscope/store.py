@@ -90,6 +90,24 @@ class Store:
             db.execute("INSERT OR REPLACE INTO meta VALUES ('last_ingest',?)", (now,))
         return accepted
 
+    def prune(self, now=None, raw_minutes=30, gold_hours=48):
+        """Bound storage for long-running hosted demos.
+
+        Raw, quarantined and clean events older than raw_minutes are deleted. That is safe for
+        deduplication because ingest already rejects events more than 120 s behind the newest
+        event time. Gold windows are kept for gold_hours so today's and yesterday's daily rollups
+        stay complete; older daily rows are left untouched.
+        """
+        now = time.time() if now is None else now
+        raw_cutoff = now - max(raw_minutes, 5) * 60
+        with self.connect() as db:
+            removed = sum(db.execute(sql, (raw_cutoff,)).rowcount for sql in (
+                "DELETE FROM bronze WHERE received < ?",
+                "DELETE FROM quarantine WHERE received < ?",
+                "DELETE FROM silver WHERE event_time < ?"))
+            removed += db.execute("DELETE FROM gold WHERE window_start < ?", (now - gold_hours * 3600,)).rowcount
+        return removed
+
     def publish_gold(self, rows):
         """Spark emits full updated window aggregates; overwrite, never add on replay."""
         with self.connect() as db:

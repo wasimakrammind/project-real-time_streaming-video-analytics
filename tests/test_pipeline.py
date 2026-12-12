@@ -117,5 +117,17 @@ class PipelineTests(unittest.TestCase):
         self.assertTrue(store.snapshot(now+50)['stale'])
 
 
+    def test_prune_bounds_storage_but_keeps_recent_data(self):
+        self.store.ingest([self.event(1000)],1000)
+        self.store.ingest([self.event(4000)],4000)
+        removed = self.store.prune(now=4000,raw_minutes=30)
+        snap = self.store.snapshot(4000)
+        self.assertEqual(removed,2)  # the old bronze and silver rows only
+        self.assertEqual(snap['counts']['bronze'],1)
+        self.assertEqual(snap['counts']['silver'],1)
+        self.assertEqual(snap['counts']['gold'],2)  # gold kept for 48 h
+        self.assertEqual(self.store.prune(now=1000+49*3600,raw_minutes=30),4)
+
+
 if __name__ == '__main__':
     unittest.main()
