@@ -28,9 +28,17 @@ CREATE TABLE IF NOT EXISTS daily(day TEXT,region TEXT,cdn TEXT,samples INTEGER,
 """
 
 
+# Local mode ingests every second. Distributed gold batches publish every ~5-25 s, so the
+# external dashboard uses DISTRIBUTED_STALE_SECONDS to tolerate slow batches without hiding stalls.
+STALE_AFTER_SECONDS = 15
+DISTRIBUTED_STALE_SECONDS = 45
+MAX_ANCHOR_LAG = 300
+
+
 class Store:
-    def __init__(self, path):
+    def __init__(self, path, stale_after=STALE_AFTER_SECONDS):
         self.path = str(path)
+        self.stale_after = stale_after
         Path(path).parent.mkdir(parents=True, exist_ok=True)
         with self.connect() as db:
             db.executescript(SCHEMA)
@@ -94,12 +102,26 @@ class Store:
             if published:
                 db.execute("INSERT OR REPLACE INTO meta VALUES ('last_ingest',?)", (time.time(),))
 
+    @staticmethod
+    def _anchor(db, now):
+        """End of the rolling KPI window: the newest processed event time, not the wall clock.
+
+        Distributed processing publishes results tens of seconds after the events occur;
+        a wall-clock window would then cover partly empty windows and understate traffic.
+        The anchor never moves beyond MAX_ANCHOR_LAG seconds behind now, so a stalled
+        pipeline still drains to an empty window (and the stale flag reports the stall).
+        """
+        row = db.execute("SELECT value FROM meta WHERE key='max_event_time'").fetchone()
+        latest = row[0] if row else now
+        return max(now-MAX_ANCHOR_LAG, min(now, latest))
+
     def evaluate(self, now=None):
         now = time.time() if now is None else now
         with self.connect() as db:
+            anchor = self._anchor(db, now)
             rows = db.execute("""SELECT region,cdn,sum(samples) samples,
             sum(rebuffer_ms)/sum(play_ms) ratio FROM gold WHERE window_start>=?
-            GROUP BY region,cdn""", (now-60,)).fetchall()
+            GROUP BY region,cdn""", (anchor-60,)).fetchall()
             signals = []
             for row in rows:
                 region,cdn,n,ratio = tuple(row)
@@ -134,11 +156,12 @@ class Store:
     def snapshot(self, now=None):
         now = time.time() if now is None else now
         with self.connect() as db:
+            anchor = self._anchor(db, now)
             groups = [dict(r) for r in db.execute("""SELECT region,cdn,sum(samples) samples,
             sum(play_ms) play_ms,sum(rebuffer_ms) rebuffer_ms,
             sum(rebuffer_ms)/sum(play_ms) rebuffer_ratio, sum(startup_ms)/sum(samples) startup_ms,
             sum(bitrate_kbps)/sum(samples) bitrate_kbps,1.0*sum(errors)/sum(samples) error_rate
-            FROM gold WHERE window_start>=? GROUP BY region,cdn ORDER BY region,cdn""", (now-60,))]
+            FROM gold WHERE window_start>=? GROUP BY region,cdn ORDER BY region,cdn""", (anchor-60,))]
             history = [dict(r) for r in db.execute("""SELECT window_start,region,cdn,sum(rebuffer_ms)/sum(play_ms) ratio
             FROM gold WHERE window_start>=? GROUP BY 1,2,3 ORDER BY 1""", (now-600,))]
             alerts = [dict(r) for r in db.execute("SELECT * FROM alerts ORDER BY id DESC LIMIT 30")]
@@ -148,7 +171,7 @@ class Store:
         return dict(now=now,groups=groups,history=history,alerts=alerts,counts=counts,meta=meta,daily=daily,
                     throughput_eps=sum(g['samples'] for g in groups)/60,
                     event_age_seconds=max(0,now-meta['max_event_time']) if meta.get('max_event_time') else None,
-                    stale=now-meta.get('last_ingest',0)>15)
+                    stale=now-meta.get('last_ingest',0)>self.stale_after)
 
     def record_progress(self, values):
         with self.connect() as db:

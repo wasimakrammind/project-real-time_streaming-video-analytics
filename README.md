@@ -2,7 +2,11 @@
 
 Turn synthetic playback telemetry into live quality-of-experience metrics, CDN incident alerts, and historical reports. Built as a streaming-video engineering portfolio project, inspired by large streaming services; it does **not** reproduce NBCUniversal's internal systems or use their data.
 
-![Architecture](docs/architecture.svg)
+![Animated StreamScope architecture: playback events flow through Kafka, Spark and Delta Lake to serving, alerts and the dashboard, with a daily batch to dbt and Snowflake](docs/architecture-animated.svg)
+
+The animation loops through four acts: ingest → window → alert → batch. It is a CSS-only SVG that plays inside the GitHub README; the static map is in [docs/architecture.svg](docs/architecture.svg).
+
+**Verified end to end:** the Kafka → Spark Structured Streaming → Delta Lake stack has been run in Docker. The producer's scheduled CDN incident fired a `cdn-b / us-east` alert, which resolved after delivery recovered. See [Verified distributed run](#verified-distributed-run).
 
 ## Run the working local demo
 
@@ -41,7 +45,7 @@ flowchart LR
 | Generator | Schema-versioned events, reproducible RNG, 3 streams, 3 regions, 2 CDNs, controlled incident |
 | Local processing | Transactional raw/clean/window tables; permanent event-ID dedup; 120-second late-data policy |
 | Distributed processing | Kafka → Spark Structured Streaming → Delta bronze/silver/gold, checkpoints, bounded dedup |
-| Live serving | Custom browser dashboard, 2-second refresh, 60-second KPIs, 10-minute trend chart |
+| Live serving | Custom browser dashboard, 2-second refresh, 60-second KPIs anchored to the newest processed event time, 10-minute trend chart |
 | Alerts | >3% rebuffer threshold, 30-sample minimum, <1.5% recovery, one active incident per CDN/region |
 | Anomaly detection | Per-CDN/region EWMA baseline and variance; z-score >3 after warm-up |
 | Historical reporting | Automatic SQL rollup every 30 seconds; dbt/DuckDB models and data tests |
@@ -53,7 +57,7 @@ The EWMA model detects deviations; it is **not a validated predictor of future u
 
 ## Docker: Kafka + Spark + Delta
 
-Start Docker Desktop with Linux containers. Allow approximately 6 GB of available RAM and several GB of disk. First boot needs network access for images and Maven artifacts.
+Start Docker Desktop with Linux containers. Allow approximately 6 GB of available RAM and several GB of disk. The first build needs network access to pull the images and resolve the Spark Kafka/Delta jars from Maven. The jars are baked into the Spark image at build time, so container start-up and restarts need no Maven access.
 
 On Windows, `./start-distributed.ps1` builds, starts, verifies and captures logs in one command. Run it from normal PowerShell if your agent sandbox cannot access Docker's named pipe.
 
@@ -64,6 +68,24 @@ python scripts/verify_distributed.py
 ```
 
 Open http://localhost:8501. In external mode, UI injection controls are disabled: the Kafka producer cycles through **60 seconds healthy → 90 seconds degraded → 90 seconds recovery**. Allow the Spark startup and initial batches to finish; `/health` returns 503 until telemetry arrives.
+
+### Verified distributed run
+
+![Dashboard in Kafka / Spark / Delta mode during a cdn-b / us-east incident](docs/dashboard-distributed.png)
+
+From empty volumes, `docker compose up --build -d` followed by `python scripts/verify_distributed.py` passed:
+
+| Check | Result |
+|---|---|
+| Kafka topic `playback` | 3 partitions; Spark offset backlog 0 |
+| Delta commits | bronze 42 · silver 41 · gold 11 transaction-log entries |
+| Live dashboard | 55–59 events/s; all 6 CDN/region groups; not stale |
+| Incident | Alert fired at 7.7% rebuffer on `cdn-b / us-east` and resolved at 1.3%, 126 s later |
+| Restart | Recreated the Spark container; it resumed from Delta checkpoints and kept publishing gold windows |
+
+Evidence: [docs/distributed-evidence.json](docs/distributed-evidence.json) (snapshots of the alert firing and resolving, Kafka metadata, `/metrics`) and [docs/compose-runtime.log](docs/compose-runtime.log).
+
+**Measured latency.** End to end from event time to the dashboard is 35–55 s. The chained bronze → silver → gold queries use 5-second triggers, and one gold micro-batch (stateful aggregation + Delta MERGE + serving publish) takes 17–20 s when four queries share two Spark cores. The dashboard therefore anchors its 60-second KPIs to the newest processed event time. In distributed mode it flags the pipeline stale after 45 s without a publish (15 s locally). For lower latency, give Spark dedicated cores or executors, merge the silver hop into one query, or shorten triggers.
 
 Spark runs as `local[2]` inside one container. Kafka, Spark and the serving process are separate services; multi-node Spark deployment and high availability are outside this demo's scope.
 
@@ -136,7 +158,7 @@ terraform -chdir=infra plan
 terraform -chdir=infra apply
 ```
 
-The GitHub Actions workflow runs unit tests, a scenario, dbt build/tests, Compose validation, a Docker image build, and Terraform validation. It builds an artifact but does not deploy or publish images. Initialize/push this folder to your own GitHub repository when ready; no remote repository has been created by this project.
+The GitHub Actions workflow runs unit tests, a scenario, dbt build/tests, Compose validation, a Docker image build, and Terraform validation. It builds an artifact but does not deploy or publish images.
 
 A separate **Distributed acceptance** workflow can be launched manually in GitHub Actions. It boots Kafka/Spark/Delta, waits for a real alert and recovery, checks Delta transaction commits and Kafka topic metadata, then uploads evidence and container logs. Locally, the same check is `python scripts/verify_distributed.py` after Compose starts.
 
@@ -146,7 +168,7 @@ A separate **Distributed acceptance** workflow can be launched manually in GitHu
 
 ## Trade-offs and delivery semantics
 
-Kafka makes partitions, offsets, retention and replay visible in a local demo; Kinesis would simplify AWS-managed operations but add cloud coupling and cost. A single Kafka broker has no high availability. Spark checkpoints and native Delta streaming writes support restart recovery; `foreachBatch` is at-least-once, so gold and serving writes overwrite full aggregates using stable window keys. A failed SQLite projection causes the batch to retry after Delta has committed, converging on replay; the two stores are not one atomic transaction. The 120-second watermark bounds Spark state but can discard older events; bounded dedup does not promise permanent uniqueness after state eviction. The local engine keeps permanent event-ID uniqueness and rejects events older than its prior batch watermark, so it is not a byte-for-byte Spark emulator. Ten-second windows favor a quick demo over compute efficiency. SQLite, local disks and a single driver keep cost low but limit throughput and availability. For production use object storage, a replicated serving database, partition-aware load testing, authenticated services, retention jobs and monitored recovery procedures. See [Spark's documented watermark and foreachBatch semantics](https://spark.apache.org/docs/3.5.6/structured-streaming-programming-guide.html).
+Kafka makes partitions, offsets, retention and replay visible in a local demo; Kinesis would simplify AWS-managed operations but add cloud coupling and cost. A single Kafka broker has no high availability. Spark checkpoints and native Delta streaming writes support restart recovery; `foreachBatch` is at-least-once, so gold and serving writes overwrite full aggregates using stable window keys. A failed SQLite projection causes the batch to retry after Delta has committed, converging on replay; the two stores are not one atomic transaction. The 120-second watermark bounds Spark state but can discard older events; bounded dedup does not promise permanent uniqueness after state eviction. The local engine keeps permanent event-ID uniqueness and rejects events older than its prior batch watermark, so it is not a byte-for-byte Spark emulator. The gold `MERGE` carries a literal lower bound on `window_start` from each micro-batch, so Delta skips older files and merge cost tracks the batch rather than the full gold history. Ten-second windows favor a quick demo over compute efficiency. SQLite, local disks and a single driver keep cost low but limit throughput and availability. For production use object storage, a replicated serving database, partition-aware load testing, authenticated services, retention jobs and monitored recovery procedures. See [Spark's documented watermark and foreachBatch semantics](https://spark.apache.org/docs/3.5.6/structured-streaming-programming-guide.html).
 
 ## Project map
 
@@ -157,8 +179,12 @@ dbt/                     historical models and data tests
 observability/           Prometheus scrape configuration and alert rules
 infra/                   Terraform local Docker deployment
 tests/                   behavioral pipeline tests
-docs/                    architecture, runbook, demo and validation evidence
+docs/                    architecture (static + animated), runbook, demo and validation evidence
 .github/workflows/       CI validation and image build
 ```
 
 Read the [three-minute demo script](docs/DEMO.md) and [incident runbook](docs/RUNBOOK.md) before presenting.
+
+## Credits
+
+The animated architecture diagram follows the style of [animdiagram](https://github.com/praveenvijayan/animdiagram) (MIT, © 2026 Praveen Vijayan). Its motion was compiled from [docs/architecture-animated.spec.json](docs/architecture-animated.spec.json) with that project's `timeline.py` and checked with its `check.py`.

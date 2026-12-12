@@ -1,0 +1,1548 @@
+{
+  "verified_at": 1797106068.9889326,
+  "delta_commit_counts": {
+    "bronze": 42,
+    "silver": 41,
+    "gold": 11
+  },
+  "kafka_topic": "Topic: playback\tTopicId: 3T0_D8URR86L2ucBG3YbGg\tPartitionCount: 3\tReplicationFactor: 1\tConfigs: \n\tTopic: playback\tPartition: 0\tLeader: 1\tReplicas: 1\tIsr: 1\tElr: \tLastKnownElr: \n\tTopic: playback\tPartition: 1\tLeader: 1\tReplicas: 1\tIsr: 1\tElr: \tLastKnownElr: \n\tTopic: playback\tPartition: 2\tLeader: 1\tReplicas: 1\tIsr: 1\tElr: \tLastKnownElr: \n",
+  "firing_snapshot": {
+    "now": 1797105941.0545928,
+    "groups": [
+      {
+        "region": "eu-west",
+        "cdn": "cdn-a",
+        "samples": 539,
+        "play_ms": 5390000.0,
+        "rebuffer_ms": 35190.23,
+        "rebuffer_ratio": 0.006528799628942487,
+        "startup_ms": 702.6648051948052,
+        "bitrate_kbps": 5053.542337662338,
+        "error_rate": 0.0037105751391465678
+      },
+      {
+        "region": "eu-west",
+        "cdn": "cdn-b",
+        "samples": 508,
+        "play_ms": 5080000.0,
+        "rebuffer_ms": 32632.7,
+        "rebuffer_ratio": 0.006423759842519685,
+        "startup_ms": 698.241653543307,
+        "bitrate_kbps": 4995.734291338583,
+        "error_rate": 0.0
+      },
+      {
+        "region": "us-east",
+        "cdn": "cdn-a",
+        "samples": 482,
+        "play_ms": 4820000.0,
+        "rebuffer_ms": 29941.15,
+        "rebuffer_ratio": 0.00621185684647303,
+        "startup_ms": 681.8922821576764,
+        "bitrate_kbps": 5024.872406639004,
+        "error_rate": 0.002074688796680498
+      },
+      {
+        "region": "us-east",
+        "cdn": "cdn-b",
+        "samples": 471,
+        "play_ms": 4710000.0,
+        "rebuffer_ms": 360751.27,
+        "rebuffer_ratio": 0.07659262632696391,
+        "startup_ms": 2638.0034182590234,
+        "bitrate_kbps": 2741.0938216560507,
+        "error_rate": 0.07643312101910828
+      },
+      {
+        "region": "us-west",
+        "cdn": "cdn-a",
+        "samples": 530,
+        "play_ms": 5300000.0,
+        "rebuffer_ms": 34423.96,
+        "rebuffer_ratio": 0.00649508679245283,
+        "startup_ms": 697.866641509434,
+        "bitrate_kbps": 5034.2166603773585,
+        "error_rate": 0.0
+      },
+      {
+        "region": "us-west",
+        "cdn": "cdn-b",
+        "samples": 470,
+        "play_ms": 4700000.0,
+        "rebuffer_ms": 30592.38,
+        "rebuffer_ratio": 0.006509017021276596,
+        "startup_ms": 684.9609148936171,
+        "bitrate_kbps": 4947.316723404255,
+        "error_rate": 0.002127659574468085
+      }
+    ],
+    "history": [
+      {
+        "window_start": 1797105810.0,
+        "region": "eu-west",
+        "cdn": "cdn-a",
+        "ratio": 0.007035050000000001
+      },
+      {
+        "window_start": 1797105810.0,
+        "region": "eu-west",
+        "cdn": "cdn-b",
+        "ratio": 0.006809184615384614
+      },
+      {
+        "window_start": 1797105810.0,
+        "region": "us-east",
+        "cdn": "cdn-a",
+        "ratio": 0.006747150684931507
+      },
+      {
+        "window_start": 1797105810.0,
+        "region": "us-east",
+        "cdn": "cdn-b",
+        "ratio": 0.0063999436619718315
+      },
+      {
+        "window_start": 1797105810.0,
+        "region": "us-west",
+        "cdn": "cdn-a",
+        "ratio": 0.00644221951219512
+      },
+      {
+        "window_start": 1797105810.0,
+        "region": "us-west",
+        "cdn": "cdn-b",
+        "ratio": 0.0070298985507246375
+      },
+      {
+        "window_start": 1797105820.0,
+        "region": "eu-west",
+        "cdn": "cdn-a",
+        "ratio": 0.00649701
+      },
+      {
+        "window_start": 1797105820.0,
+        "region": "eu-west",
+        "cdn": "cdn-b",
+        "ratio": 0.006525237113402062
+      },
+      {
+        "window_start": 1797105820.0,
+        "region": "us-east",
+        "cdn": "cdn-a",
+        "ratio": 0.006823126213592233
+      },
+      {
+        "window_start": 1797105820.0,
+        "region": "us-east",
+        "cdn": "cdn-b",
+        "ratio": 0.006321504672897197
+      },
+      {
+        "window_start": 1797105820.0,
+        "region": "us-west",
+        "cdn": "cdn-a",
+        "ratio": 0.007389988636363637
+      },
+      {
+        "window_start": 1797105820.0,
+        "region": "us-west",
+        "cdn": "cdn-b",
+        "ratio": 0.006919219047619047
+      },
+      {
+        "window_start": 1797105830.0,
+        "region": "eu-west",
+        "cdn": "cdn-a",
+        "ratio": 0.006637218750000002
+      },
+      {
+        "window_start": 1797105830.0,
+        "region": "eu-west",
+        "cdn": "cdn-b",
+        "ratio": 0.006118141414141414
+      },
+      {
+        "window_start": 1797105830.0,
+        "region": "us-east",
+        "cdn": "cdn-a",
+        "ratio": 0.006766991452991454
+      },
+      {
+        "window_start": 1797105830.0,
+        "region": "us-east",
+        "cdn": "cdn-b",
+        "ratio": 0.006605177777777777
+      },
+      {
+        "window_start": 1797105830.0,
+        "region": "us-west",
+        "cdn": "cdn-a",
+        "ratio": 0.006259654205607477
+      },
+      {
+        "window_start": 1797105830.0,
+        "region": "us-west",
+        "cdn": "cdn-b",
+        "ratio": 0.006830923076923077
+      },
+      {
+        "window_start": 1797105840.0,
+        "region": "eu-west",
+        "cdn": "cdn-a",
+        "ratio": 0.006656916666666667
+      },
+      {
+        "window_start": 1797105840.0,
+        "region": "eu-west",
+        "cdn": "cdn-b",
+        "ratio": 0.005788201923076923
+      },
+      {
+        "window_start": 1797105840.0,
+        "region": "us-east",
+        "cdn": "cdn-a",
+        "ratio": 0.006179285714285714
+      },
+      {
+        "window_start": 1797105840.0,
+        "region": "us-east",
+        "cdn": "cdn-b",
+        "ratio": 0.006400969387755102
+      },
+      {
+        "window_start": 1797105840.0,
+        "region": "us-west",
+        "cdn": "cdn-a",
+        "ratio": 0.00666215
+      },
+      {
+        "window_start": 1797105840.0,
+        "region": "us-west",
+        "cdn": "cdn-b",
+        "ratio": 0.006594618556701031
+      },
+      {
+        "window_start": 1797105850.0,
+        "region": "eu-west",
+        "cdn": "cdn-a",
+        "ratio": 0.0063114166666666666
+      },
+      {
+        "window_start": 1797105850.0,
+        "region": "eu-west",
+        "cdn": "cdn-b",
+        "ratio": 0.006782339130434783
+      },
+      {
+        "window_start": 1797105850.0,
+        "region": "us-east",
+        "cdn": "cdn-a",
+        "ratio": 0.006443423076923077
+      },
+      {
+        "window_start": 1797105850.0,
+        "region": "us-east",
+        "cdn": "cdn-b",
+        "ratio": 0.006744541176470588
+      },
+      {
+        "window_start": 1797105850.0,
+        "region": "us-west",
+        "cdn": "cdn-a",
+        "ratio": 0.006070485981308411
+      },
+      {
+        "window_start": 1797105850.0,
+        "region": "us-west",
+        "cdn": "cdn-b",
+        "ratio": 0.006463795698924731
+      },
+      {
+        "window_start": 1797105860.0,
+        "region": "eu-west",
+        "cdn": "cdn-a",
+        "ratio": 0.006673252427184467
+      },
+      {
+        "window_start": 1797105860.0,
+        "region": "eu-west",
+        "cdn": "cdn-b",
+        "ratio": 0.0064753917525773195
+      },
+      {
+        "window_start": 1797105860.0,
+        "region": "us-east",
+        "cdn": "cdn-a",
+        "ratio": 0.006116380530973451
+      },
+      {
+        "window_start": 1797105860.0,
+        "region": "us-east",
+        "cdn": "cdn-b",
+        "ratio": 0.006154876288659794
+      },
+      {
+        "window_start": 1797105860.0,
+        "region": "us-west",
+        "cdn": "cdn-a",
+        "ratio": 0.006243690721649485
+      },
+      {
+        "window_start": 1797105860.0,
+        "region": "us-west",
+        "cdn": "cdn-b",
+        "ratio": 0.006545397849462366
+      },
+      {
+        "window_start": 1797105870.0,
+        "region": "eu-west",
+        "cdn": "cdn-a",
+        "ratio": 0.006574450381679389
+      },
+      {
+        "window_start": 1797105870.0,
+        "region": "eu-west",
+        "cdn": "cdn-b",
+        "ratio": 0.006450445652173914
+      },
+      {
+        "window_start": 1797105870.0,
+        "region": "us-east",
+        "cdn": "cdn-a",
+        "ratio": 0.006106755319148937
+      },
+      {
+        "window_start": 1797105870.0,
+        "region": "us-east",
+        "cdn": "cdn-b",
+        "ratio": 0.09697025000000001
+      },
+      {
+        "window_start": 1797105870.0,
+        "region": "us-west",
+        "cdn": "cdn-a",
+        "ratio": 0.00658931067961165
+      },
+      {
+        "window_start": 1797105870.0,
+        "region": "us-west",
+        "cdn": "cdn-b",
+        "ratio": 0.006245488636363636
+      },
+      {
+        "window_start": 1797105880.0,
+        "region": "eu-west",
+        "cdn": "cdn-a",
+        "ratio": 0.006774838095238094
+      },
+      {
+        "window_start": 1797105880.0,
+        "region": "eu-west",
+        "cdn": "cdn-b",
+        "ratio": 0.00645597802197802
+      },
+      {
+        "window_start": 1797105880.0,
+        "region": "us-east",
+        "cdn": "cdn-a",
+        "ratio": 0.006119512195121951
+      },
+      {
+        "window_start": 1797105880.0,
+        "region": "us-east",
+        "cdn": "cdn-b",
+        "ratio": 0.1318035529411765
+      },
+      {
+        "window_start": 1797105880.0,
+        "region": "us-west",
+        "cdn": "cdn-a",
+        "ratio": 0.006682427083333334
+      },
+      {
+        "window_start": 1797105880.0,
+        "region": "us-west",
+        "cdn": "cdn-b",
+        "ratio": 0.006391061728395062
+      },
+      {
+        "window_start": 1797105890.0,
+        "region": "eu-west",
+        "cdn": "cdn-a",
+        "ratio": 0.0061823500000000005
+      },
+      {
+        "window_start": 1797105890.0,
+        "region": "eu-west",
+        "cdn": "cdn-b",
+        "ratio": 0.006045618556701031
+      },
+      {
+        "window_start": 1797105890.0,
+        "region": "us-east",
+        "cdn": "cdn-a",
+        "ratio": 0.006224283950617284
+      },
+      {
+        "window_start": 1797105890.0,
+        "region": "us-east",
+        "cdn": "cdn-b",
+        "ratio": 0.1317673738317757
+      },
+      {
+        "window_start": 1797105890.0,
+        "region": "us-west",
+        "cdn": "cdn-a",
+        "ratio": 0.006833557522123894
+      },
+      {
+        "window_start": 1797105890.0,
+        "region": "us-west",
+        "cdn": "cdn-b",
+        "ratio": 0.006741049019607844
+      },
+      {
+        "window_start": 1797105900.0,
+        "region": "eu-west",
+        "cdn": "cdn-a",
+        "ratio": 0.008734
+      },
+      {
+        "window_start": 1797105900.0,
+        "region": "eu-west",
+        "cdn": "cdn-b",
+        "ratio": 0.00548925
+      },
+      {
+        "window_start": 1797105900.0,
+        "region": "us-east",
+        "cdn": "cdn-a",
+        "ratio": 0.0066057500000000005
+      },
+      {
+        "window_start": 1797105900.0,
+        "region": "us-east",
+        "cdn": "cdn-b",
+        "ratio": 0.1362288
+      },
+      {
+        "window_start": 1797105900.0,
+        "region": "us-west",
+        "cdn": "cdn-a",
+        "ratio": 0.006772285714285715
+      },
+      {
+        "window_start": 1797105900.0,
+        "region": "us-west",
+        "cdn": "cdn-b",
+        "ratio": 0.007270538461538461
+      }
+    ],
+    "alerts": [
+      {
+        "id": 1,
+        "opened": 1797105936.8054044,
+        "updated": 1797105940.8268776,
+        "region": "us-east",
+        "cdn": "cdn-b",
+        "status": "firing",
+        "ratio": 0.07659262632696391,
+        "message": "Rebuffer ratio 7.7% exceeds 3%; inspect cdn-b / us-east"
+      }
+    ],
+    "counts": {
+      "bronze": 0,
+      "silver": 0,
+      "quarantine": 0,
+      "gold": 179
+    },
+    "meta": {
+      "max_event_time": 1797105900.2264304,
+      "last_batch": 1797105920.9243114,
+      "last_ingest": 1797105935.7844942,
+      "spark_quarantine_input_rows_per_second": 68.42805550275612,
+      "spark_quarantine_batch_duration_ms": 4343.0,
+      "spark_gold_input_rows_per_second": 62.78240190249703,
+      "spark_gold_batch_duration_ms": 19934.0,
+      "spark_bronze_input_rows_per_second": 54.49591280653951,
+      "spark_bronze_batch_duration_ms": 4393.0,
+      "spark_kafka_offset_backlog": 0.0,
+      "spark_silver_input_rows_per_second": 66.38636866563398,
+      "spark_silver_batch_duration_ms": 4033.0,
+      "last_evaluation": 1797105940.8268776
+    },
+    "daily": [
+      {
+        "day": "2026-12-12",
+        "region": "us-west",
+        "cdn": "cdn-b",
+        "samples": 617,
+        "rebuffer_ratio": 0.006661335494327391,
+        "error_rate": 0.0032414910858995136,
+        "avg_startup_ms": 692.0243435980551
+      },
+      {
+        "day": "2026-12-12",
+        "region": "us-west",
+        "cdn": "cdn-a",
+        "samples": 666,
+        "rebuffer_ratio": 0.006514196696696697,
+        "error_rate": 0.0015015015015015015,
+        "avg_startup_ms": 703.750960960961
+      },
+      {
+        "day": "2026-12-12",
+        "region": "us-east",
+        "cdn": "cdn-b",
+        "samples": 624,
+        "rebuffer_ratio": 0.016396241987179486,
+        "error_rate": 0.009615384615384616,
+        "avg_startup_ms": 966.2784294871794
+      },
+      {
+        "day": "2026-12-12",
+        "region": "us-east",
+        "cdn": "cdn-a",
+        "samples": 690,
+        "rebuffer_ratio": 0.006441811594202898,
+        "error_rate": 0.002898550724637681,
+        "avg_startup_ms": 696.7212463768116
+      },
+      {
+        "day": "2026-12-12",
+        "region": "eu-west",
+        "cdn": "cdn-b",
+        "samples": 644,
+        "rebuffer_ratio": 0.006365715838509317,
+        "error_rate": 0.0015527950310559005,
+        "avg_startup_ms": 696.8325
+      },
+      {
+        "day": "2026-12-12",
+        "region": "eu-west",
+        "cdn": "cdn-a",
+        "samples": 659,
+        "rebuffer_ratio": 0.006609490136570561,
+        "error_rate": 0.0030349013657056147,
+        "avg_startup_ms": 704.1347192716237
+      }
+    ],
+    "throughput_eps": 50.0,
+    "event_age_seconds": 40.82816243171692,
+    "stale": false,
+    "incident_until": 0,
+    "signals": [
+      {
+        "region": "eu-west",
+        "cdn": "cdn-a",
+        "z_score": -0.01,
+        "anomaly": false,
+        "ready": true
+      },
+      {
+        "region": "eu-west",
+        "cdn": "cdn-b",
+        "z_score": 0.03,
+        "anomaly": false,
+        "ready": true
+      },
+      {
+        "region": "us-east",
+        "cdn": "cdn-a",
+        "z_score": -0.07,
+        "anomaly": false,
+        "ready": true
+      },
+      {
+        "region": "us-east",
+        "cdn": "cdn-b",
+        "z_score": 35.05,
+        "anomaly": true,
+        "ready": true
+      },
+      {
+        "region": "us-west",
+        "cdn": "cdn-a",
+        "z_score": -0.01,
+        "anomaly": false,
+        "ready": true
+      },
+      {
+        "region": "us-west",
+        "cdn": "cdn-b",
+        "z_score": -0.04,
+        "anomaly": false,
+        "ready": true
+      }
+    ],
+    "mode": "Kafka / Spark / Delta"
+  },
+  "recovery_snapshot": {
+    "now": 1797106066.2001088,
+    "groups": [
+      {
+        "region": "eu-west",
+        "cdn": "cdn-a",
+        "samples": 567,
+        "play_ms": 5670000.0,
+        "rebuffer_ms": 35781.44,
+        "rebuffer_ratio": 0.006310659611992946,
+        "startup_ms": 705.3057142857143,
+        "bitrate_kbps": 5092.387760141093,
+        "error_rate": 0.003527336860670194
+      },
+      {
+        "region": "eu-west",
+        "cdn": "cdn-b",
+        "samples": 568,
+        "play_ms": 5680000.0,
+        "rebuffer_ms": 36525.78,
+        "rebuffer_ratio": 0.006430595070422535,
+        "startup_ms": 696.2277464788732,
+        "bitrate_kbps": 4996.627042253522,
+        "error_rate": 0.0
+      },
+      {
+        "region": "us-east",
+        "cdn": "cdn-a",
+        "samples": 570,
+        "play_ms": 5700000.0,
+        "rebuffer_ms": 37060.89,
+        "rebuffer_ratio": 0.006501910526315789,
+        "startup_ms": 711.467649122807,
+        "bitrate_kbps": 5007.483017543859,
+        "error_rate": 0.005263157894736842
+      },
+      {
+        "region": "us-east",
+        "cdn": "cdn-b",
+        "samples": 578,
+        "play_ms": 5780000.0,
+        "rebuffer_ms": 74590.94,
+        "rebuffer_ratio": 0.012905006920415225,
+        "startup_ms": 871.8672837370242,
+        "bitrate_kbps": 4795.82491349481,
+        "error_rate": 0.0034602076124567475
+      },
+      {
+        "region": "us-west",
+        "cdn": "cdn-a",
+        "samples": 577,
+        "play_ms": 5770000.0,
+        "rebuffer_ms": 38057.67,
+        "rebuffer_ratio": 0.006595783362218371,
+        "startup_ms": 710.7279722703639,
+        "bitrate_kbps": 4942.17883882149,
+        "error_rate": 0.0
+      },
+      {
+        "region": "us-west",
+        "cdn": "cdn-b",
+        "samples": 560,
+        "play_ms": 5600000.0,
+        "rebuffer_ms": 36684.39,
+        "rebuffer_ratio": 0.006550783928571428,
+        "startup_ms": 703.3593571428571,
+        "bitrate_kbps": 5062.8430178571425,
+        "error_rate": 0.0017857142857142857
+      }
+    ],
+    "history": [
+      {
+        "window_start": 1797105810.0,
+        "region": "eu-west",
+        "cdn": "cdn-a",
+        "ratio": 0.007035050000000001
+      },
+      {
+        "window_start": 1797105810.0,
+        "region": "eu-west",
+        "cdn": "cdn-b",
+        "ratio": 0.006809184615384614
+      },
+      {
+        "window_start": 1797105810.0,
+        "region": "us-east",
+        "cdn": "cdn-a",
+        "ratio": 0.006747150684931507
+      },
+      {
+        "window_start": 1797105810.0,
+        "region": "us-east",
+        "cdn": "cdn-b",
+        "ratio": 0.0063999436619718315
+      },
+      {
+        "window_start": 1797105810.0,
+        "region": "us-west",
+        "cdn": "cdn-a",
+        "ratio": 0.00644221951219512
+      },
+      {
+        "window_start": 1797105810.0,
+        "region": "us-west",
+        "cdn": "cdn-b",
+        "ratio": 0.0070298985507246375
+      },
+      {
+        "window_start": 1797105820.0,
+        "region": "eu-west",
+        "cdn": "cdn-a",
+        "ratio": 0.00649701
+      },
+      {
+        "window_start": 1797105820.0,
+        "region": "eu-west",
+        "cdn": "cdn-b",
+        "ratio": 0.006525237113402062
+      },
+      {
+        "window_start": 1797105820.0,
+        "region": "us-east",
+        "cdn": "cdn-a",
+        "ratio": 0.006823126213592233
+      },
+      {
+        "window_start": 1797105820.0,
+        "region": "us-east",
+        "cdn": "cdn-b",
+        "ratio": 0.006321504672897197
+      },
+      {
+        "window_start": 1797105820.0,
+        "region": "us-west",
+        "cdn": "cdn-a",
+        "ratio": 0.007389988636363637
+      },
+      {
+        "window_start": 1797105820.0,
+        "region": "us-west",
+        "cdn": "cdn-b",
+        "ratio": 0.006919219047619047
+      },
+      {
+        "window_start": 1797105830.0,
+        "region": "eu-west",
+        "cdn": "cdn-a",
+        "ratio": 0.006637218750000002
+      },
+      {
+        "window_start": 1797105830.0,
+        "region": "eu-west",
+        "cdn": "cdn-b",
+        "ratio": 0.006118141414141414
+      },
+      {
+        "window_start": 1797105830.0,
+        "region": "us-east",
+        "cdn": "cdn-a",
+        "ratio": 0.006766991452991454
+      },
+      {
+        "window_start": 1797105830.0,
+        "region": "us-east",
+        "cdn": "cdn-b",
+        "ratio": 0.006605177777777777
+      },
+      {
+        "window_start": 1797105830.0,
+        "region": "us-west",
+        "cdn": "cdn-a",
+        "ratio": 0.006259654205607477
+      },
+      {
+        "window_start": 1797105830.0,
+        "region": "us-west",
+        "cdn": "cdn-b",
+        "ratio": 0.006830923076923077
+      },
+      {
+        "window_start": 1797105840.0,
+        "region": "eu-west",
+        "cdn": "cdn-a",
+        "ratio": 0.006656916666666667
+      },
+      {
+        "window_start": 1797105840.0,
+        "region": "eu-west",
+        "cdn": "cdn-b",
+        "ratio": 0.005788201923076923
+      },
+      {
+        "window_start": 1797105840.0,
+        "region": "us-east",
+        "cdn": "cdn-a",
+        "ratio": 0.006179285714285714
+      },
+      {
+        "window_start": 1797105840.0,
+        "region": "us-east",
+        "cdn": "cdn-b",
+        "ratio": 0.006400969387755102
+      },
+      {
+        "window_start": 1797105840.0,
+        "region": "us-west",
+        "cdn": "cdn-a",
+        "ratio": 0.00666215
+      },
+      {
+        "window_start": 1797105840.0,
+        "region": "us-west",
+        "cdn": "cdn-b",
+        "ratio": 0.006594618556701031
+      },
+      {
+        "window_start": 1797105850.0,
+        "region": "eu-west",
+        "cdn": "cdn-a",
+        "ratio": 0.0063114166666666666
+      },
+      {
+        "window_start": 1797105850.0,
+        "region": "eu-west",
+        "cdn": "cdn-b",
+        "ratio": 0.006782339130434783
+      },
+      {
+        "window_start": 1797105850.0,
+        "region": "us-east",
+        "cdn": "cdn-a",
+        "ratio": 0.006443423076923077
+      },
+      {
+        "window_start": 1797105850.0,
+        "region": "us-east",
+        "cdn": "cdn-b",
+        "ratio": 0.006744541176470588
+      },
+      {
+        "window_start": 1797105850.0,
+        "region": "us-west",
+        "cdn": "cdn-a",
+        "ratio": 0.006070485981308411
+      },
+      {
+        "window_start": 1797105850.0,
+        "region": "us-west",
+        "cdn": "cdn-b",
+        "ratio": 0.006463795698924731
+      },
+      {
+        "window_start": 1797105860.0,
+        "region": "eu-west",
+        "cdn": "cdn-a",
+        "ratio": 0.006673252427184467
+      },
+      {
+        "window_start": 1797105860.0,
+        "region": "eu-west",
+        "cdn": "cdn-b",
+        "ratio": 0.0064753917525773195
+      },
+      {
+        "window_start": 1797105860.0,
+        "region": "us-east",
+        "cdn": "cdn-a",
+        "ratio": 0.006116380530973451
+      },
+      {
+        "window_start": 1797105860.0,
+        "region": "us-east",
+        "cdn": "cdn-b",
+        "ratio": 0.006154876288659794
+      },
+      {
+        "window_start": 1797105860.0,
+        "region": "us-west",
+        "cdn": "cdn-a",
+        "ratio": 0.006243690721649485
+      },
+      {
+        "window_start": 1797105860.0,
+        "region": "us-west",
+        "cdn": "cdn-b",
+        "ratio": 0.006545397849462366
+      },
+      {
+        "window_start": 1797105870.0,
+        "region": "eu-west",
+        "cdn": "cdn-a",
+        "ratio": 0.006574450381679389
+      },
+      {
+        "window_start": 1797105870.0,
+        "region": "eu-west",
+        "cdn": "cdn-b",
+        "ratio": 0.006450445652173914
+      },
+      {
+        "window_start": 1797105870.0,
+        "region": "us-east",
+        "cdn": "cdn-a",
+        "ratio": 0.006106755319148937
+      },
+      {
+        "window_start": 1797105870.0,
+        "region": "us-east",
+        "cdn": "cdn-b",
+        "ratio": 0.09697025000000001
+      },
+      {
+        "window_start": 1797105870.0,
+        "region": "us-west",
+        "cdn": "cdn-a",
+        "ratio": 0.00658931067961165
+      },
+      {
+        "window_start": 1797105870.0,
+        "region": "us-west",
+        "cdn": "cdn-b",
+        "ratio": 0.006245488636363636
+      },
+      {
+        "window_start": 1797105880.0,
+        "region": "eu-west",
+        "cdn": "cdn-a",
+        "ratio": 0.006774838095238094
+      },
+      {
+        "window_start": 1797105880.0,
+        "region": "eu-west",
+        "cdn": "cdn-b",
+        "ratio": 0.00645597802197802
+      },
+      {
+        "window_start": 1797105880.0,
+        "region": "us-east",
+        "cdn": "cdn-a",
+        "ratio": 0.006119512195121951
+      },
+      {
+        "window_start": 1797105880.0,
+        "region": "us-east",
+        "cdn": "cdn-b",
+        "ratio": 0.1318035529411765
+      },
+      {
+        "window_start": 1797105880.0,
+        "region": "us-west",
+        "cdn": "cdn-a",
+        "ratio": 0.006682427083333334
+      },
+      {
+        "window_start": 1797105880.0,
+        "region": "us-west",
+        "cdn": "cdn-b",
+        "ratio": 0.006391061728395062
+      },
+      {
+        "window_start": 1797105890.0,
+        "region": "eu-west",
+        "cdn": "cdn-a",
+        "ratio": 0.0061823500000000005
+      },
+      {
+        "window_start": 1797105890.0,
+        "region": "eu-west",
+        "cdn": "cdn-b",
+        "ratio": 0.006045618556701031
+      },
+      {
+        "window_start": 1797105890.0,
+        "region": "us-east",
+        "cdn": "cdn-a",
+        "ratio": 0.006224283950617284
+      },
+      {
+        "window_start": 1797105890.0,
+        "region": "us-east",
+        "cdn": "cdn-b",
+        "ratio": 0.1317673738317757
+      },
+      {
+        "window_start": 1797105890.0,
+        "region": "us-west",
+        "cdn": "cdn-a",
+        "ratio": 0.006833557522123894
+      },
+      {
+        "window_start": 1797105890.0,
+        "region": "us-west",
+        "cdn": "cdn-b",
+        "ratio": 0.006741049019607844
+      },
+      {
+        "window_start": 1797105900.0,
+        "region": "eu-west",
+        "cdn": "cdn-a",
+        "ratio": 0.006149733333333333
+      },
+      {
+        "window_start": 1797105900.0,
+        "region": "eu-west",
+        "cdn": "cdn-b",
+        "ratio": 0.0059637068965517235
+      },
+      {
+        "window_start": 1797105900.0,
+        "region": "us-east",
+        "cdn": "cdn-a",
+        "ratio": 0.0069115729166666666
+      },
+      {
+        "window_start": 1797105900.0,
+        "region": "us-east",
+        "cdn": "cdn-b",
+        "ratio": 0.12910058947368422
+      },
+      {
+        "window_start": 1797105900.0,
+        "region": "us-west",
+        "cdn": "cdn-a",
+        "ratio": 0.0064498125
+      },
+      {
+        "window_start": 1797105900.0,
+        "region": "us-west",
+        "cdn": "cdn-b",
+        "ratio": 0.006609719626168224
+      },
+      {
+        "window_start": 1797105910.0,
+        "region": "eu-west",
+        "cdn": "cdn-a",
+        "ratio": 0.006636222222222222
+      },
+      {
+        "window_start": 1797105910.0,
+        "region": "eu-west",
+        "cdn": "cdn-b",
+        "ratio": 0.006489389830508475
+      },
+      {
+        "window_start": 1797105910.0,
+        "region": "us-east",
+        "cdn": "cdn-a",
+        "ratio": 0.006374038461538462
+      },
+      {
+        "window_start": 1797105910.0,
+        "region": "us-east",
+        "cdn": "cdn-b",
+        "ratio": 0.1285243552631579
+      },
+      {
+        "window_start": 1797105910.0,
+        "region": "us-west",
+        "cdn": "cdn-a",
+        "ratio": 0.006603688679245283
+      },
+      {
+        "window_start": 1797105910.0,
+        "region": "us-west",
+        "cdn": "cdn-b",
+        "ratio": 0.006255352272727273
+      },
+      {
+        "window_start": 1797105920.0,
+        "region": "eu-west",
+        "cdn": "cdn-a",
+        "ratio": 0.0067489425287356325
+      },
+      {
+        "window_start": 1797105920.0,
+        "region": "eu-west",
+        "cdn": "cdn-b",
+        "ratio": 0.006534827586206896
+      },
+      {
+        "window_start": 1797105920.0,
+        "region": "us-east",
+        "cdn": "cdn-a",
+        "ratio": 0.006806927835051546
+      },
+      {
+        "window_start": 1797105920.0,
+        "region": "us-east",
+        "cdn": "cdn-b",
+        "ratio": 0.13200713934426228
+      },
+      {
+        "window_start": 1797105920.0,
+        "region": "us-west",
+        "cdn": "cdn-a",
+        "ratio": 0.006491020202020202
+      },
+      {
+        "window_start": 1797105920.0,
+        "region": "us-west",
+        "cdn": "cdn-b",
+        "ratio": 0.006948972222222222
+      },
+      {
+        "window_start": 1797105930.0,
+        "region": "eu-west",
+        "cdn": "cdn-a",
+        "ratio": 0.006973766990291262
+      },
+      {
+        "window_start": 1797105930.0,
+        "region": "eu-west",
+        "cdn": "cdn-b",
+        "ratio": 0.006546568627450979
+      },
+      {
+        "window_start": 1797105930.0,
+        "region": "us-east",
+        "cdn": "cdn-a",
+        "ratio": 0.00688062037037037
+      },
+      {
+        "window_start": 1797105930.0,
+        "region": "us-east",
+        "cdn": "cdn-b",
+        "ratio": 0.1291041308411215
+      },
+      {
+        "window_start": 1797105930.0,
+        "region": "us-west",
+        "cdn": "cdn-a",
+        "ratio": 0.006345054347826087
+      },
+      {
+        "window_start": 1797105930.0,
+        "region": "us-west",
+        "cdn": "cdn-b",
+        "ratio": 0.005854136363636364
+      },
+      {
+        "window_start": 1797105940.0,
+        "region": "eu-west",
+        "cdn": "cdn-a",
+        "ratio": 0.006759514285714285
+      },
+      {
+        "window_start": 1797105940.0,
+        "region": "eu-west",
+        "cdn": "cdn-b",
+        "ratio": 0.0065847499999999995
+      },
+      {
+        "window_start": 1797105940.0,
+        "region": "us-east",
+        "cdn": "cdn-a",
+        "ratio": 0.006639223300970874
+      },
+      {
+        "window_start": 1797105940.0,
+        "region": "us-east",
+        "cdn": "cdn-b",
+        "ratio": 0.12828501785714289
+      },
+      {
+        "window_start": 1797105940.0,
+        "region": "us-west",
+        "cdn": "cdn-a",
+        "ratio": 0.006218010101010101
+      },
+      {
+        "window_start": 1797105940.0,
+        "region": "us-west",
+        "cdn": "cdn-b",
+        "ratio": 0.00663152808988764
+      },
+      {
+        "window_start": 1797105950.0,
+        "region": "eu-west",
+        "cdn": "cdn-a",
+        "ratio": 0.006511365591397849
+      },
+      {
+        "window_start": 1797105950.0,
+        "region": "eu-west",
+        "cdn": "cdn-b",
+        "ratio": 0.006813013698630137
+      },
+      {
+        "window_start": 1797105950.0,
+        "region": "us-east",
+        "cdn": "cdn-a",
+        "ratio": 0.006956532710280373
+      },
+      {
+        "window_start": 1797105950.0,
+        "region": "us-east",
+        "cdn": "cdn-b",
+        "ratio": 0.12816752808988766
+      },
+      {
+        "window_start": 1797105950.0,
+        "region": "us-west",
+        "cdn": "cdn-a",
+        "ratio": 0.0064056
+      },
+      {
+        "window_start": 1797105950.0,
+        "region": "us-west",
+        "cdn": "cdn-b",
+        "ratio": 0.007056666666666668
+      },
+      {
+        "window_start": 1797105960.0,
+        "region": "eu-west",
+        "cdn": "cdn-a",
+        "ratio": 0.006209988505747126
+      },
+      {
+        "window_start": 1797105960.0,
+        "region": "eu-west",
+        "cdn": "cdn-b",
+        "ratio": 0.006501727272727273
+      },
+      {
+        "window_start": 1797105960.0,
+        "region": "us-east",
+        "cdn": "cdn-a",
+        "ratio": 0.006490989010989011
+      },
+      {
+        "window_start": 1797105960.0,
+        "region": "us-east",
+        "cdn": "cdn-b",
+        "ratio": 0.04690282417582418
+      },
+      {
+        "window_start": 1797105960.0,
+        "region": "us-west",
+        "cdn": "cdn-a",
+        "ratio": 0.006837983333333333
+      },
+      {
+        "window_start": 1797105960.0,
+        "region": "us-west",
+        "cdn": "cdn-b",
+        "ratio": 0.006780214285714285
+      },
+      {
+        "window_start": 1797105970.0,
+        "region": "eu-west",
+        "cdn": "cdn-a",
+        "ratio": 0.00617202
+      },
+      {
+        "window_start": 1797105970.0,
+        "region": "eu-west",
+        "cdn": "cdn-b",
+        "ratio": 0.006509857142857143
+      },
+      {
+        "window_start": 1797105970.0,
+        "region": "us-east",
+        "cdn": "cdn-a",
+        "ratio": 0.006807714285714285
+      },
+      {
+        "window_start": 1797105970.0,
+        "region": "us-east",
+        "cdn": "cdn-b",
+        "ratio": 0.005729728155339805
+      },
+      {
+        "window_start": 1797105970.0,
+        "region": "us-west",
+        "cdn": "cdn-a",
+        "ratio": 0.006152123711340207
+      },
+      {
+        "window_start": 1797105970.0,
+        "region": "us-west",
+        "cdn": "cdn-b",
+        "ratio": 0.006359113402061855
+      },
+      {
+        "window_start": 1797105980.0,
+        "region": "eu-west",
+        "cdn": "cdn-a",
+        "ratio": 0.006430795918367347
+      },
+      {
+        "window_start": 1797105980.0,
+        "region": "eu-west",
+        "cdn": "cdn-b",
+        "ratio": 0.00633691
+      },
+      {
+        "window_start": 1797105980.0,
+        "region": "us-east",
+        "cdn": "cdn-a",
+        "ratio": 0.006795233009708738
+      },
+      {
+        "window_start": 1797105980.0,
+        "region": "us-east",
+        "cdn": "cdn-b",
+        "ratio": 0.006167173076923077
+      },
+      {
+        "window_start": 1797105980.0,
+        "region": "us-west",
+        "cdn": "cdn-a",
+        "ratio": 0.006992117021276596
+      },
+      {
+        "window_start": 1797105980.0,
+        "region": "us-west",
+        "cdn": "cdn-b",
+        "ratio": 0.006471049504950495
+      },
+      {
+        "window_start": 1797105990.0,
+        "region": "eu-west",
+        "cdn": "cdn-a",
+        "ratio": 0.006378053097345133
+      },
+      {
+        "window_start": 1797105990.0,
+        "region": "eu-west",
+        "cdn": "cdn-b",
+        "ratio": 0.006444516129032258
+      },
+      {
+        "window_start": 1797105990.0,
+        "region": "us-east",
+        "cdn": "cdn-a",
+        "ratio": 0.006315063636363637
+      },
+      {
+        "window_start": 1797105990.0,
+        "region": "us-east",
+        "cdn": "cdn-b",
+        "ratio": 0.0072774678899082575
+      },
+      {
+        "window_start": 1797105990.0,
+        "region": "us-west",
+        "cdn": "cdn-a",
+        "ratio": 0.005932494117647059
+      },
+      {
+        "window_start": 1797105990.0,
+        "region": "us-west",
+        "cdn": "cdn-b",
+        "ratio": 0.006004955555555556
+      },
+      {
+        "window_start": 1797106000.0,
+        "region": "eu-west",
+        "cdn": "cdn-a",
+        "ratio": 0.006405121495327103
+      },
+      {
+        "window_start": 1797106000.0,
+        "region": "eu-west",
+        "cdn": "cdn-b",
+        "ratio": 0.006387943396226415
+      },
+      {
+        "window_start": 1797106000.0,
+        "region": "us-east",
+        "cdn": "cdn-a",
+        "ratio": 0.00637681914893617
+      },
+      {
+        "window_start": 1797106000.0,
+        "region": "us-east",
+        "cdn": "cdn-b",
+        "ratio": 0.006570204081632653
+      },
+      {
+        "window_start": 1797106000.0,
+        "region": "us-west",
+        "cdn": "cdn-a",
+        "ratio": 0.006527716814159292
+      },
+      {
+        "window_start": 1797106000.0,
+        "region": "us-west",
+        "cdn": "cdn-b",
+        "ratio": 0.0067352317073170725
+      },
+      {
+        "window_start": 1797106010.0,
+        "region": "eu-west",
+        "cdn": "cdn-a",
+        "ratio": 0.006199790322580645
+      },
+      {
+        "window_start": 1797106010.0,
+        "region": "eu-west",
+        "cdn": "cdn-b",
+        "ratio": 0.006399833333333332
+      },
+      {
+        "window_start": 1797106010.0,
+        "region": "us-east",
+        "cdn": "cdn-a",
+        "ratio": 0.006068835820895522
+      },
+      {
+        "window_start": 1797106010.0,
+        "region": "us-east",
+        "cdn": "cdn-b",
+        "ratio": 0.00715431506849315
+      },
+      {
+        "window_start": 1797106010.0,
+        "region": "us-west",
+        "cdn": "cdn-a",
+        "ratio": 0.007195588235294118
+      },
+      {
+        "window_start": 1797106010.0,
+        "region": "us-west",
+        "cdn": "cdn-b",
+        "ratio": 0.006998846153846153
+      }
+    ],
+    "alerts": [
+      {
+        "id": 1,
+        "opened": 1797105936.8054044,
+        "updated": 1797106062.674247,
+        "region": "us-east",
+        "cdn": "cdn-b",
+        "status": "resolved",
+        "ratio": 0.012905006920415225,
+        "message": "Rebuffer ratio 6.2% exceeds 3%; inspect cdn-b / us-east"
+      }
+    ],
+    "counts": {
+      "bronze": 0,
+      "silver": 0,
+      "quarantine": 0,
+      "gold": 378
+    },
+    "meta": {
+      "max_event_time": 1797106016.7933404,
+      "last_batch": 1797106054.6474488,
+      "spark_quarantine_input_rows_per_second": 58.722779544898465,
+      "spark_quarantine_batch_duration_ms": 3734.0,
+      "last_ingest": 1797106062.4990277,
+      "spark_gold_input_rows_per_second": 76.07900512070228,
+      "spark_gold_batch_duration_ms": 28989.0,
+      "spark_silver_input_rows_per_second": 54.53306066803,
+      "spark_silver_batch_duration_ms": 7989.0,
+      "spark_bronze_input_rows_per_second": 58.910162002945505,
+      "spark_bronze_batch_duration_ms": 3958.0,
+      "spark_kafka_offset_backlog": 0.0,
+      "last_evaluation": 1797106065.6823459
+    },
+    "daily": [
+      {
+        "day": "2026-12-12",
+        "region": "us-west",
+        "cdn": "cdn-b",
+        "samples": 1709,
+        "rebuffer_ratio": 0.0066065272088940905,
+        "error_rate": 0.0023405500292568754,
+        "avg_startup_ms": 705.2055061439438
+      },
+      {
+        "day": "2026-12-12",
+        "region": "us-west",
+        "cdn": "cdn-a",
+        "samples": 1790,
+        "rebuffer_ratio": 0.006529015642458101,
+        "error_rate": 0.0011173184357541898,
+        "avg_startup_ms": 699.2643631284916
+      },
+      {
+        "day": "2026-12-12",
+        "region": "us-east",
+        "cdn": "cdn-b",
+        "samples": 1741,
+        "rebuffer_ratio": 0.06952709649626651,
+        "error_rate": 0.06375646180356118,
+        "avg_startup_ms": 2500.683497989661
+      },
+      {
+        "day": "2026-12-12",
+        "region": "us-east",
+        "cdn": "cdn-a",
+        "samples": 1801,
+        "rebuffer_ratio": 0.006572623542476402,
+        "error_rate": 0.003886729594669628,
+        "avg_startup_ms": 696.1982953914492
+      },
+      {
+        "day": "2026-12-12",
+        "region": "eu-west",
+        "cdn": "cdn-b",
+        "samples": 1750,
+        "rebuffer_ratio": 0.006409081142857142,
+        "error_rate": 0.002285714285714286,
+        "avg_startup_ms": 693.8707142857143
+      },
+      {
+        "day": "2026-12-12",
+        "region": "eu-west",
+        "cdn": "cdn-a",
+        "samples": 1769,
+        "rebuffer_ratio": 0.0065523222159412095,
+        "error_rate": 0.0022611644997173543,
+        "avg_startup_ms": 700.0122668174109
+      }
+    ],
+    "throughput_eps": 57.0,
+    "event_age_seconds": 49.40676832199097,
+    "stale": false,
+    "incident_until": 0,
+    "signals": [
+      {
+        "region": "eu-west",
+        "cdn": "cdn-a",
+        "z_score": -0.05,
+        "anomaly": false,
+        "ready": true
+      },
+      {
+        "region": "eu-west",
+        "cdn": "cdn-b",
+        "z_score": -0.03,
+        "anomaly": false,
+        "ready": true
+      },
+      {
+        "region": "us-east",
+        "cdn": "cdn-a",
+        "z_score": -0.09,
+        "anomaly": false,
+        "ready": true
+      },
+      {
+        "region": "us-east",
+        "cdn": "cdn-b",
+        "z_score": 1.63,
+        "anomaly": false,
+        "ready": true
+      },
+      {
+        "region": "us-west",
+        "cdn": "cdn-a",
+        "z_score": 0.03,
+        "anomaly": false,
+        "ready": true
+      },
+      {
+        "region": "us-west",
+        "cdn": "cdn-b",
+        "z_score": -0.04,
+        "anomaly": false,
+        "ready": true
+      }
+    ],
+    "mode": "Kafka / Spark / Delta"
+  },
+  "metrics": "# TYPE streamscope_ingest_stale gauge\nstreamscope_ingest_stale 0\n# TYPE streamscope_playback_events_per_second gauge\nstreamscope_playback_events_per_second 57.0\n# TYPE streamscope_event_age_seconds gauge\nstreamscope_event_age_seconds 52.192872762680054\nstreamscope_spark_quarantine_input_rows_per_second 58.722779544898465\nstreamscope_spark_quarantine_batch_duration_ms 3734.0\nstreamscope_spark_gold_input_rows_per_second 76.07900512070228\nstreamscope_spark_gold_batch_duration_ms 28989.0\nstreamscope_spark_bronze_input_rows_per_second 58.910162002945505\nstreamscope_spark_bronze_batch_duration_ms 3958.0\nstreamscope_spark_kafka_offset_backlog 0.0\nstreamscope_spark_silver_input_rows_per_second 75.07507507507508\nstreamscope_spark_silver_batch_duration_ms 3904.0\nstreamscope_rebuffer_ratio{region=\"eu-west\",cdn=\"cdn-a\"} 0.006310659611992946\nstreamscope_rebuffer_ratio{region=\"eu-west\",cdn=\"cdn-b\"} 0.006430595070422535\nstreamscope_rebuffer_ratio{region=\"us-east\",cdn=\"cdn-a\"} 0.006501910526315789\nstreamscope_rebuffer_ratio{region=\"us-east\",cdn=\"cdn-b\"} 0.012905006920415225\nstreamscope_rebuffer_ratio{region=\"us-west\",cdn=\"cdn-a\"} 0.006595783362218371\nstreamscope_rebuffer_ratio{region=\"us-west\",cdn=\"cdn-b\"} 0.006550783928571428\nstreamscope_alerts_firing 0\n"
+}

@@ -104,7 +104,13 @@ init_table(gold,'gold')
 def publish(batch, batch_id):
     batch.persist()
     try:
-        condition = ' AND '.join(f't.{c}=s.{c}' for c in ('window_start','stream','region','cdn'))
+        oldest = batch.agg(F.min('window_start')).first()[0]
+        if oldest is None:
+            return
+        # The literal lower bound lets Delta skip files of older windows, so the merge cost
+        # tracks the batch size instead of growing with the full gold history.
+        condition = ' AND '.join([f't.window_start >= {float(oldest)!r}',
+                                  *(f't.{c}=s.{c}' for c in ('window_start','stream','region','cdn'))])
         (DeltaTable.forPath(spark,f'{ROOT}/gold').alias('t').merge(batch.alias('s'),condition)
          .whenMatchedUpdateAll().whenNotMatchedInsertAll().execute())
         # Bounded cardinality for this demo (18 groups per window); projection is replay-safe.
