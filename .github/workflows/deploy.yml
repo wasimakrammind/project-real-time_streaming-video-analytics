@@ -43,9 +43,14 @@ jobs:
       - id: deploy
         name: Build from source and deploy
         run: |
-          gcloud run deploy "$SERVICE" --project "$PROJECT_ID" --region "$REGION" --source . --quiet \
-            --no-cpu-throttling --min-instances 0 --max-instances 1 --cpu 1 --memory 512Mi \
-            --set-env-vars RETENTION_MINUTES=10,SERVING_DB=/tmp/streamscope/serving.db
+          set -o pipefail
+          if ! gcloud run deploy "$SERVICE" --project "$PROJECT_ID" --region "$REGION" --source . --quiet \
+              --no-cpu-throttling --min-instances 0 --max-instances 1 --cpu 1 --memory 512Mi \
+              --set-env-vars RETENTION_MINUTES=10,SERVING_DB=/tmp/streamscope/serving.db 2>&1 | tee deploy.log; then
+            # Surface the gcloud error on the run summary, not only in the raw log.
+            echo "::error title=gcloud run deploy failed::$(grep -E 'ERROR|PERMISSION|denied|failed' deploy.log | tail -5 | sed ':a;N;$!ba;s/%/%25/g;s/\n/%0A/g')"
+            exit 1
+          fi
           echo "url=$(gcloud run services describe "$SERVICE" --project "$PROJECT_ID" --region "$REGION" --format='value(status.url)')" >> "$GITHUB_OUTPUT"
       - name: Smoke test
         run: |
