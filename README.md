@@ -59,6 +59,18 @@ The EWMA model detects deviations; it is **not a validated predictor of future u
 
 **Permanent free link (Render).** `render.yaml` deploys the self-contained Python engine as a free web service: live synthetic telemetry, the **Inject CDN incident** button, alerts and anomaly signals. Fork or push this repo to GitHub, then in Render choose **New → Blueprint**, select the repository and click **Apply**. Render builds the `Dockerfile`, sets `PORT`, and serves the dashboard at `https://<service-name>.onrender.com`. Free instances sleep after about 15 minutes without visitors; the first request after that takes about a minute to wake the service and starts from fresh data. `RETENTION_MINUTES=30` keeps the SQLite file bounded by deleting raw and clean events older than 30 minutes. Kafka, Spark and Delta need more memory than a free instance offers, so the hosted link shows the local engine; the dashboard labels its mode.
 
+**Google Cloud Run.** In [Cloud Shell](https://shell.cloud.google.com) (nothing to install), with a project that has billing enabled:
+
+```sh
+git clone -b claude/verify-distributed-stack https://github.com/wasimakrammind/project-real-time_streaming-video-analytics
+cd project-real-time_streaming-video-analytics
+gcloud run deploy streamscope --source . --region us-central1 --allow-unauthenticated \
+  --no-cpu-throttling --min-instances 0 --max-instances 1 --cpu 1 --memory 512Mi \
+  --set-env-vars RETENTION_MINUTES=10,SERVING_DB=/tmp/streamscope/serving.db
+```
+
+The command prints a `https://streamscope-….run.app` URL. Cloud Build builds the `Dockerfile`; accept the prompts to enable the APIs and create the Artifact Registry repository. `--no-cpu-throttling` keeps the background generator running between page polls. `--max-instances 1` makes every visitor see the same SQLite state. Cloud Run's `/tmp` lives in memory, so retention is 10 minutes. The instance scales to zero after it has been idle for a while, and the next visitor starts it again from fresh data. Light demo traffic normally fits in Cloud Run's free monthly allowance, but CPU stays billed while an instance is up. Set a budget alert, and delete the service with `gcloud run services delete streamscope --region us-central1` when you no longer need it.
+
 **Temporary link to the full Kafka/Spark stack (Cloudflare quick tunnel).** For a live interview, run the Docker stack on your machine and expose it without an account:
 
 ```sh
